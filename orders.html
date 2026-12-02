@@ -22,7 +22,15 @@ h1{margin:0;font-size:26px;font-weight:800}.muted{color:var(--muted);font-size:1
 .status{margin:0 0 16px;padding:12px 14px;border-radius:10px;background:#edf4ef;border:1px solid var(--line);font-size:12px;color:#49645d;min-height:46px}
 .status.error{background:#fff0ee;border-color:#f0c9c2;color:#9b473a}
 .stats{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.pill{border-radius:30px;background:#e8f1eb;color:#17675f;padding:6px 12px;font-size:12px;font-weight:800}
-#ordersList{display:grid;gap:14px}.order{border:1px solid #d8e6dd;border-right:4px solid var(--gold);border-radius:13px;background:linear-gradient(145deg,#fff,#f5faf6);padding:16px;min-width:0}
+#ordersList{display:grid;gap:14px}
+.order-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.filter-button{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;background:#fff;border:1px solid var(--line);border-radius:9px;color:#365b54;font-size:12px;box-shadow:0 3px 10px #123c3c08;transition:background .18s,border-color .18s,transform .18s}
+.filter-button:hover{transform:translateY(-1px);border-color:#c5a66d}
+.filter-button.active{background:linear-gradient(130deg,#0b3637,#17645b);border-color:#b99b64;color:#fff;box-shadow:0 5px 14px #123c3c20}
+.filter-count{min-width:21px;height:21px;display:inline-flex;align-items:center;justify-content:center;border-radius:20px;background:#e8f1eb;color:#17675f;font-size:10px;font-weight:800;padding:0 5px}
+.filter-button.active .filter-count{background:#ffffff25;color:#f3dfb6}
+#filterSummary{margin:-5px 0 13px;font-size:11px;color:var(--muted)}
+.order{border:1px solid #d8e6dd;border-right:4px solid var(--gold);border-radius:13px;background:linear-gradient(145deg,#fff,#f5faf6);padding:16px;min-width:0}
 .head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.head strong{font-size:15px}.badge{font-size:11px;padding:5px 11px;border-radius:20px;background:#fff0ce;color:#7a591f}.badge.confirmed{background:#ddf2e6;color:#176347}.badge.cancelled{background:#fbe5e8;color:#963d4a}
 .meta,.customer,.items{font-size:12px;line-height:2;margin-top:9px;color:#4d6760;overflow-wrap:anywhere}.items{padding:9px 12px;background:#edf5ef;border-radius:9px}.item{padding:4px 0;border-bottom:1px dashed #d6e5dc}.item:last-child{border-bottom:0}.item img{width:44px;height:44px;object-fit:cover;border-radius:7px;vertical-align:middle;margin-left:7px}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.actions button{border:0}.actions .confirm{background:#16584e;color:white}.actions .cancel{background:#fff;border:1px solid #ecc9c8;color:#99434a}
@@ -46,7 +54,16 @@ h1{margin:0;font-size:26px;font-weight:800}.muted{color:var(--muted);font-size:1
 <main id="app" class="wrap" hidden>
  <div class="toolbar"><div><h1>طلبات العملاء</h1><div class="muted">كل الطلبات وتفاصيل العملاء والقطع المطلوبة</div></div><div class="stats"><span id="ordersCount" class="pill">جارٍ التحميل...</span><button id="refreshButton" type="button">تحديث الطلبات</button></div></div>
  <div id="status" class="status" role="status">جارٍ الاتصال بقاعدة البيانات...</div>
- <section class="panel"><div id="ordersList"><div class="empty">جارٍ تحميل الطلبات...</div></div></section>
+ <section class="panel">
+  <div class="order-filters" id="orderFilters" role="group" aria-label="تصفية الطلبات">
+   <button type="button" class="filter-button active" data-filter="all" aria-pressed="true">كل الطلبات <span class="filter-count" id="filterCountAll">0</span></button>
+   <button type="button" class="filter-button" data-filter="pending" aria-pressed="false">قيد المراجعة <span class="filter-count" id="filterCountPending">0</span></button>
+   <button type="button" class="filter-button" data-filter="confirmed" aria-pressed="false">المؤكدة <span class="filter-count" id="filterCountConfirmed">0</span></button>
+   <button type="button" class="filter-button" data-filter="cancelled" aria-pressed="false">الملغاة <span class="filter-count" id="filterCountCancelled">0</span></button>
+  </div>
+  <div id="filterSummary">عرض كل الطلبات</div>
+  <div id="ordersList"><div class="empty">جارٍ تحميل الطلبات...</div></div>
+ </section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./supabase-config.js"></script>
@@ -56,6 +73,7 @@ h1{margin:0;font-size:26px;font-weight:800}.muted{color:var(--muted);font-size:1
 const $=id=>document.getElementById(id);
 const client=window.supabase.createClient(window.ELEGANT_SUPABASE_URL,window.ELEGANT_SUPABASE_ANON_KEY);
 let currentUser=null,ordersChannel=null,pollTimer=null,loading=false,queued=false;
+let allOrders=[],currentFilter='all';
 const money=n=>new Intl.NumberFormat('ar-EG').format(Number(n)||0)+' ج.م';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function statusText(s){return s==='confirmed'?'تم تأكيد البيع':s==='cancelled'?'ملغي':'بانتظار المراجعة'}
@@ -72,10 +90,35 @@ function parseItems(value){
  return [];
 }
 function renderOrders(rows){
- const safeRows=Array.isArray(rows)?rows:[];
- $('ordersCount').textContent=safeRows.length+' طلب';
- if(!safeRows.length){$('ordersList').innerHTML='<div class="empty">لا توجد طلبات مسجلة حاليًا.</div>';return}
- $('ordersList').innerHTML=safeRows.map((raw,index)=>{
+ allOrders=Array.isArray(rows)?rows:[];
+ const totals={
+  all:allOrders.length,
+  pending:allOrders.filter(o=>o.status==='pending').length,
+  confirmed:allOrders.filter(o=>o.status==='confirmed').length,
+  cancelled:allOrders.filter(o=>o.status==='cancelled').length
+ };
+ $('filterCountAll').textContent=totals.all;
+ $('filterCountPending').textContent=totals.pending;
+ $('filterCountConfirmed').textContent=totals.confirmed;
+ $('filterCountCancelled').textContent=totals.cancelled;
+ $('ordersCount').textContent=totals.all+' طلب إجمالي';
+ document.querySelectorAll('[data-filter]').forEach(button=>{
+  const active=button.dataset.filter===currentFilter;
+  button.classList.toggle('active',active);
+  button.setAttribute('aria-pressed',String(active));
+ });
+ const visibleOrders=currentFilter==='all'?allOrders:allOrders.filter(o=>o.status===currentFilter);
+ $('filterSummary').textContent='عرض '+visibleOrders.length+' من '+allOrders.length+' طلب';
+ if(!allOrders.length){
+  $('ordersList').innerHTML='<div class="empty">لا توجد طلبات مسجلة حاليًا.</div>';
+  return;
+ }
+ if(!visibleOrders.length){
+  const emptyText=currentFilter==='pending'?'لا توجد طلبات قيد المراجعة حاليًا.':currentFilter==='confirmed'?'لا توجد طلبات مؤكدة حتى الآن.':'لا توجد طلبات ملغاة حتى الآن.';
+  $('ordersList').innerHTML='<div class="empty">'+emptyText+'</div>';
+  return;
+ }
+ $('ordersList').innerHTML=visibleOrders.map((raw,index)=>{
   const o=raw&&typeof raw==='object'?raw:{};
   const items=parseItems(o.items);
   const itemHtml=items.map((rawItem,i)=>{
@@ -148,6 +191,12 @@ $('loginForm').addEventListener('submit',async e=>{
  finally{$('loginButton').disabled=false}
 });
 $('refreshButton').addEventListener('click',()=>void loadOrders());
+$('orderFilters').addEventListener('click',e=>{
+ const button=e.target.closest('button[data-filter]');
+ if(!button)return;
+ currentFilter=button.dataset.filter;
+ renderOrders(allOrders);
+});
 $('ordersList').addEventListener('click',async e=>{
  const button=e.target.closest('button[data-action]');if(!button)return;
  const action=button.dataset.action,id=button.dataset.id;
