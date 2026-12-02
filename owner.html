@@ -118,7 +118,7 @@ const money=n=>new Intl.NumberFormat('ar-EG').format(Number(n)||0)+' ج.م';
 function message(id,text){$(id).textContent=text||''}
 function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 async function isAdmin(user){const {data,error}=await client.from('admin_users').select('user_id').eq('user_id',user.id).maybeSingle();return !error&&!!data}
-function showDashboard(){ $('loginView').classList.add('hidden');$('dashboard').classList.remove('hidden');$('logout').classList.remove('hidden');loadProducts() }
+function showDashboard(){ $('loginView').classList.add('hidden');$('dashboard').classList.remove('hidden');$('logout').classList.remove('hidden');loadProducts();watchOrders() }
 async function handleSession(){const {data}=await client.auth.getSession();if(!data.session)return;const user=data.session.user;if(await isAdmin(user)){currentUser=user;showDashboard()}else{await client.auth.signOut();message('loginMessage','الحساب ده مش مسموح له بإدارة المتجر.')}}
 $('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginButton').disabled=true;message('loginMessage','جارٍ التحقق من الحساب...');try{const {data,error}=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;if(!await isAdmin(data.user)){await client.auth.signOut();throw new Error('الحساب ده مش مسموح له بإدارة المتجر.')}currentUser=data.user;message('loginMessage','');showDashboard()}catch(err){message('loginMessage',err.message||'تعذر تسجيل الدخول.')}finally{$('loginButton').disabled=false}});
 $('logout').addEventListener('click',async()=>{await client.auth.signOut();currentUser=null;$('dashboard').classList.add('hidden');$('loginView').classList.remove('hidden');$('logout').classList.add('hidden');$('password').value=''});
@@ -134,6 +134,14 @@ function renderOrders(){
   const status=o.status||'pending';
   return '<article class="order-card"><div class="order-head"><b>طلب E-'+escapeHtml(String(o.id).slice(0,8).toUpperCase())+' · '+escapeHtml(o.customer_name)+'</b><span class="order-status '+escapeHtml(status)+'">'+orderStatusLabel(status)+'</span></div><div class="order-meta">'+escapeHtml(date)+' · الإجمالي: '+money(o.total)+'</div><div class="order-items">'+itemHtml+'</div><div class="order-customer">الهاتف: '+escapeHtml(o.customer_phone)+'<br>المنطقة: '+escapeHtml(o.customer_area)+'<br>العنوان: '+escapeHtml(o.customer_address)+(o.customer_notes?'<br>ملاحظات: '+escapeHtml(o.customer_notes):'')+'</div>'+(status==='pending'?'<div class="order-actions"><button class="confirm-order" data-order-action="confirm" data-id="'+escapeHtml(o.id)+'">تأكيد البيع ونقل المنتجات للمباعة</button><button class="cancel-order" data-order-action="cancel" data-id="'+escapeHtml(o.id)+'">إلغاء الطلب</button></div>':'')+'</article>'
  }).join(''):'<div class="empty">لا توجد طلبات حتى الآن.</div>';
+}
+let ordersRealtimeChannel=null;
+function watchOrders(){
+ if(ordersRealtimeChannel)return;
+ ordersRealtimeChannel=client.channel('elegant-orders-live')
+  .on('postgres_changes',{event:'*',schema:'public',table:'store_orders'},()=>{
+   if(!$('ordersPanel').classList.contains('hidden'))loadOrders();
+  }).subscribe();
 }
 async function loadOrders(){
  $('ordersList').innerHTML='<div class="empty">جارٍ تحميل الطلبات...</div>';
