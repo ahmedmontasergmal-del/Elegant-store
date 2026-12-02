@@ -1349,6 +1349,17 @@ async function loadStoreProducts(){
  products=(data||[]).map(row=>({id:row.id,name:row.name,nameEn:row.name_en||'',stone:row.stone||'ELEGANT · NATURAL STONES',category:row.category||'other',price:Number(row.price)>0?Number(row.price):null,tag:row.tag||'ONE PIECE ONLY · قطعة واحدة فقط',desc:row.description||'',images:row.images&&row.images.length?row.images:(row.image_url?[row.image_url]:[])}));
  cart=cart.filter(x=>products.some(p=>p.id===x.id));favoriteIds=favoriteIds.filter(id=>products.some(p=>p.id===id));renderProducts();saveCart();saveFavorites();
 }
+let elegantRealtimeConnected=false,storeReloadTimer=null;
+storeClient.channel('elegant-products-live')
+ .on('postgres_changes',{event:'*',schema:'public',table:'products'},()=>{
+  clearTimeout(storeReloadTimer);storeReloadTimer=setTimeout(()=>loadStoreProducts(),180);
+ })
+ .subscribe(status=>{
+  elegantRealtimeConnected=status==='SUBSCRIBED';
+  if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'||status==='CLOSED')console.warn('ELEGANT live updates:',status);
+ });
+setInterval(()=>{if(!elegantRealtimeConnected&&!document.hidden)loadStoreProducts()},12000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadStoreProducts()});
 </script>
 <script>
 const WHATSAPP_NUMBER='201277254764'; // Egypt international format, digits only
