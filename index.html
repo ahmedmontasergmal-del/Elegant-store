@@ -1351,7 +1351,7 @@ async function loadStoreProducts(){
 }
 let elegantRealtimeConnected=false,storeReloadTimer=null;
 storeClient.channel('elegant-products-live')
- .on('postgres_changes',{event:'*',schema:'public',table:'products'},()=>{
+ .on('postgres_changes',{event:'*',schema:'public',table:'storefront_sync'},()=>{
   clearTimeout(storeReloadTimer);storeReloadTimer=setTimeout(()=>loadStoreProducts(),180);
  })
  .subscribe(status=>{
