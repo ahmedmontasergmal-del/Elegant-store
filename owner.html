@@ -107,7 +107,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.2;z-i
 </form></section><section><div class="box" style="margin-bottom:12px"><div class="toolbar" style="margin:0"><b id="listTitle">المنتجات المتاحة</b><span class="hint" id="count"></span></div>
 <div class="list-tools"><input id="productSearch" type="search" placeholder="ابحث باسم المنتج أو التصنيف..."><select id="categoryFilter" aria-label="تصفية حسب التصنيف"><option value="all">كل التصنيفات</option><option value="necklace">عقد</option><option value="bracelet">إسورة</option><option value="ring">خاتم</option><option value="earrings">حلق</option><option value="other">أخرى</option></select><select id="sortProducts" aria-label="ترتيب المنتجات"><option value="newest">الأحدث أولًا</option><option value="oldest">الأقدم أولًا</option><option value="priceHigh">السعر: الأعلى</option><option value="priceLow">السعر: الأقل</option><option value="name">الاسم: أ-ي</option></select></div></div><div id="productList" class="products"></div></section></div>
 <section id="ordersPanel" class="box hidden" style="margin-top:18px">
- <div class="toolbar" style="margin:0 0 14px"><div><h2 style="margin:0">طلبات العملاء</h2><span class="hint" id="ordersCount">—</span></div><button class="tab" id="refreshOrders" type="button">تحديث الطلبات</button></div>
+ <div class="toolbar" style="margin:0 0 14px"><div><h2 style="margin:0">طلبات العملاء</h2><span class="hint" id="ordersCount">—</span><div class="hint" id="ordersSyncStatus" role="status">جارٍ الاتصال بالطلبات...</div></div><button class="tab" id="refreshOrders" type="button">تحديث الطلبات</button></div>
  <div id="ordersList" class="orders-list"><div class="empty">اضغط تحديث الطلبات لعرض الطلبات.</div></div>
 </section></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./supabase-config.js"></script>
@@ -135,19 +135,46 @@ function renderOrders(){
   return '<article class="order-card"><div class="order-head"><b>طلب E-'+escapeHtml(String(o.id).slice(0,8).toUpperCase())+' · '+escapeHtml(o.customer_name)+'</b><span class="order-status '+escapeHtml(status)+'">'+orderStatusLabel(status)+'</span></div><div class="order-meta">'+escapeHtml(date)+' · الإجمالي: '+money(o.total)+'</div><div class="order-items">'+itemHtml+'</div><div class="order-customer">الهاتف: '+escapeHtml(o.customer_phone)+'<br>المنطقة: '+escapeHtml(o.customer_area)+'<br>العنوان: '+escapeHtml(o.customer_address)+(o.customer_notes?'<br>ملاحظات: '+escapeHtml(o.customer_notes):'')+'</div>'+(status==='pending'?'<div class="order-actions"><button class="confirm-order" data-order-action="confirm" data-id="'+escapeHtml(o.id)+'">تأكيد البيع ونقل المنتجات للمباعة</button><button class="cancel-order" data-order-action="cancel" data-id="'+escapeHtml(o.id)+'">إلغاء الطلب</button></div>':'')+'</article>'
  }).join(''):'<div class="empty">لا توجد طلبات حتى الآن.</div>';
 }
-let ordersRealtimeChannel=null;
+let ordersRealtimeChannel=null,ordersLoadSequence=0;
+function setOrdersStatus(message){const el=$('ordersSyncStatus');if(el)el.textContent=message}
 function watchOrders(){
  if(ordersRealtimeChannel)return;
  ordersRealtimeChannel=client.channel('elegant-orders-live')
   .on('postgres_changes',{event:'*',schema:'public',table:'store_orders'},()=>{
    loadOrders();
-  }).subscribe();
+  }).subscribe((status,error)=>{
+   if(status==='SUBSCRIBED')setOrdersStatus('متصل — الطلبات تتحدث تلقائيًا');
+   else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT')setOrdersStatus('تعذر الاتصال الفوري — استخدم زر تحديث الطلبات');
+   else if(status==='CLOSED')setOrdersStatus('الاتصال الفوري مغلق');
+   if(error)console.error('ELEGANT orders realtime:',error);
+  });
 }
 async function loadOrders(){
+ const seq=++ordersLoadSequence;
  $('ordersList').innerHTML='<div class="empty">جارٍ تحميل الطلبات...</div>';
- const {data,error}=await client.from('store_orders').select('*').order('created_at',{ascending:false});
- if(error){$('ordersList').innerHTML='<div class="empty">تعذر تحميل الطلبات: '+escapeHtml(error.message)+'</div>';return}
- allOrders=data||[];renderOrders();
+ setOrdersStatus('جارٍ جلب الطلبات من قاعدة البيانات...');
+ try{
+  const {data:sessionData,error:sessionError}=await client.auth.getSession();
+  if(sessionError)throw sessionError;
+  if(!sessionData.session){
+   $('ordersList').innerHTML='<div class="empty">انتهت جلسة الدخول. سجّل الدخول مرة أخرى لعرض طلبات العملاء.</div>';
+   $('ordersCount').textContent='—';
+   setOrdersStatus('لا توجد جلسة إدارة نشطة');
+   return;
+  }
+  const {data,error}=await client.from('store_orders').select('id,customer_name,customer_phone,customer_area,customer_address,customer_notes,items,total,status,created_at').order('created_at',{ascending:false}).limit(100);
+  if(seq!==ordersLoadSequence)return;
+  if(error)throw error;
+  allOrders=data||[];
+  renderOrders();
+  setOrdersStatus(allOrders.length?'تم تحميل '+allOrders.length+' طلب بنجاح':'تم الاتصال بقاعدة البيانات — لا توجد طلبات ظاهرة لهذا الحساب');
+ }catch(err){
+  if(seq!==ordersLoadSequence)return;
+  console.error('ELEGANT loadOrders failed:',err);
+  $('ordersList').innerHTML='<div class="empty">تعذر تحميل الطلبات: '+escapeHtml(err.message||'خطأ غير معروف')+'<br><small>تأكدي من تسجيل الدخول بحساب المالك ثم اضغطي تحديث الطلبات.</small></div>';
+  $('ordersCount').textContent='تعذر التحميل';
+  setOrdersStatus('حدث خطأ أثناء جلب الطلبات');
+ }
 }
 $('ordersTab').addEventListener('click',async()=>{
  document.querySelectorAll('[data-view]').forEach(x=>x.classList.remove('active'));
