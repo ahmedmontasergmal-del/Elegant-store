@@ -152,6 +152,98 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.2;z-i
 @media(max-width:360px){.products{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
 </style>
 
+
+<style id="elegant-admin-mobile-first-v3">
+/* Mobile-first control layout: prioritize the inventory, keep editing tools easy to reach */
+@media (max-width: 700px) {
+  html, body { width:100%; max-width:100%; overflow-x:hidden; }
+  body { background-attachment:scroll; }
+  .top {
+    position:sticky; top:0; z-index:100;
+    padding:calc(10px + env(safe-area-inset-top)) 14px 10px;
+    min-height:64px; gap:10px;
+  }
+  .top > div { min-width:0; }
+  .brand { font-size:23px; letter-spacing:3px; line-height:1.15; }
+  .top small { font-size:10px; letter-spacing:.2px; }
+  .top button { min-height:40px; padding:8px 12px; white-space:nowrap; border-radius:10px; }
+  .wrap { width:100%; max-width:100%; padding:0 12px; margin:14px auto 30px; }
+  .toolbar { display:flex; flex-direction:column; align-items:stretch; gap:10px; margin-bottom:14px; }
+  .toolbar h1 { font-size:22px; line-height:1.4; }
+  .tabs {
+    width:calc(100% + 12px); margin-inline-end:-12px;
+    display:flex; flex-wrap:nowrap; gap:7px; overflow-x:auto; overflow-y:hidden;
+    padding:2px 0 10px 12px; -webkit-overflow-scrolling:touch;
+    scrollbar-width:thin; scroll-snap-type:x proximity;
+  }
+  .tab { flex:0 0 auto; min-height:42px; padding:8px 13px; font-size:11px; white-space:nowrap; scroll-snap-align:start; }
+  .dashboard-sync-bar { display:grid; grid-template-columns:10px minmax(0,1fr); gap:8px 10px; padding:12px; margin:0 0 14px; border-radius:13px; line-height:1.7; }
+  .dashboard-sync-bar #dashboardSyncStatus { min-width:0; overflow-wrap:anywhere; }
+  .dashboard-sync-bar button { grid-column:1/-1; width:100%; min-height:42px; }
+  .stats { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; margin:0 0 14px; }
+  .stat { min-width:0; padding:12px; border-radius:13px; }
+  .stat span { font-size:10px; line-height:1.6; }
+  .stat b { margin-top:3px; font-size:24px; }
+  .layout { display:flex; flex-direction:column; gap:14px; }
+  .layout > section:first-child { order:2; width:100%; }
+  .layout > section:nth-child(2) { order:1; width:100%; min-width:0; }
+  .box { min-width:0; padding:14px; border-radius:14px; }
+  .box h2 { font-size:17px; margin-bottom:12px; }
+  .list-tools { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; }
+  .list-tools input { grid-column:1/-1; }
+  .list-tools input, .list-tools select,
+  .field input, .field textarea, .field select {
+    width:100%; min-width:0; min-height:46px; padding:11px 12px;
+    font-size:16px; border-radius:10px;
+  }
+  .field { margin:11px 0; font-size:12px; }
+  .field textarea { min-height:94px; }
+  .products { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; }
+  .product {
+    grid-template-columns:104px minmax(0,1fr); min-height:118px;
+    border-radius:13px; transform:none!important; will-change:auto;
+  }
+  .product img { width:104px; height:100%; min-height:118px; object-fit:cover; }
+  .product-info { min-width:0; padding:10px; }
+  .product-info b { font-size:12px; line-height:1.7; overflow-wrap:anywhere; }
+  .product-info small { font-size:10px; line-height:1.6; }
+  .status { font-size:10px; }
+  .actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+  .actions button { min-width:0; min-height:40px; padding:7px 5px; font-size:10px; line-height:1.5; white-space:normal; }
+  .primary { min-height:48px; border-radius:11px; font-size:14px; }
+  .preview { gap:9px; }
+  .preview-item { width:calc(33.333% - 7px); min-width:82px; max-width:110px; }
+  .preview-item img { width:100%; height:auto; aspect-ratio:1; object-fit:cover; }
+  #ordersPanel { margin-top:14px!important; padding:14px!important; border-radius:14px; }
+  #ordersPanel .toolbar { flex-direction:row; align-items:center; justify-content:space-between; }
+  #ordersPanel .toolbar > div { min-width:0; }
+  #ordersPanel .toolbar button { min-height:40px; }
+  .order-card { padding:13px; border-radius:13px; }
+  .order-head { align-items:flex-start; gap:8px; }
+  .order-head b { font-size:13px; }
+  .order-meta, .order-items, .order-customer { font-size:11px; line-height:1.85; overflow-wrap:anywhere; }
+  .order-actions { display:grid; grid-template-columns:1fr; gap:7px; }
+  .order-actions button { width:100%; min-height:44px; }
+  .login { width:calc(100% - 28px); max-width:430px; margin:8vh auto; padding:24px 19px; border-radius:17px; }
+}
+@media (max-width:380px) {
+  .wrap { padding-inline:9px; }
+  .product { grid-template-columns:88px minmax(0,1fr); }
+  .product img { width:88px; }
+  .product-info { padding:8px; }
+  .actions button { font-size:9px; }
+  .list-tools { grid-template-columns:1fr; }
+  .list-tools input { grid-column:auto; }
+}
+@media (min-width:701px) and (max-width:1000px) {
+  .layout { grid-template-columns:minmax(0,1fr); }
+  .products { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .product, .stat, .box { transform:none!important; transition:none!important; }
+}
+</style>
+
 </head><body>
 <header class="top"><div><div class="brand">ELEGANT</div><small>لوحة إدارة المنتجات</small></div><button id="logout" class="hidden">تسجيل الخروج</button></header>
 <main id="loginView" class="login"><h1>ELEGANT</h1><p>دخول المالك لإدارة المتجر</p><form id="loginForm">
