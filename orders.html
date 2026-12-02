@@ -40,6 +40,53 @@ h1{margin:0;font-size:26px;font-weight:800}.muted{color:var(--muted);font-size:1
 .login button{width:100%;margin-top:8px;background:var(--deep);color:white;border:0}.login-msg{min-height:22px;color:#a34c42;font-size:12px;margin-top:10px}
 @media(max-width:600px){.top{padding:14px 4%}.brand{font-size:22px}.wrap{width:94%;margin:18px auto}.panel{padding:12px}h1{font-size:21px}.order{padding:12px}}
 </style>
+
+<style id="elegant-orders-responsive-polish-20261202">
+:root{scroll-behavior:smooth;scroll-padding-top:80px}
+.top{position:sticky;top:0;z-index:40;min-height:76px;padding:13px clamp(14px,4vw,56px);box-shadow:0 8px 24px rgba(8,47,50,.12);backdrop-filter:blur(14px)}
+.wrap{width:min(1180px,94%);margin:30px auto 60px}
+.panel{border-radius:20px;padding:22px;box-shadow:0 16px 42px rgba(18,60,60,.08)}
+.toolbar{margin-bottom:20px}
+h1{font-size:29px;line-height:1.4}
+button,.btn{min-height:42px;border-radius:999px;transition:transform .18s,box-shadow .18s}
+button:hover,.btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(18,60,60,.12)}
+.order-filters{gap:9px}
+.filter-button{border-radius:999px;padding:10px 16px;min-height:44px}
+.order{border-radius:16px;padding:19px;box-shadow:0 8px 22px rgba(18,60,60,.045);transition:box-shadow .2s,transform .2s}
+.order:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(18,60,60,.09)}
+.head strong{font-size:16px}
+.meta,.customer,.items{font-size:13px;line-height:2}
+.actions button{min-height:44px;padding:10px 17px}
+@media(max-width:650px){
+ .top{padding:11px 13px;min-height:64px}
+ .brand{font-size:22px;letter-spacing:3px}
+ .top small{font-size:10px}
+ .top .btn{font-size:10px;padding:8px 11px;min-height:38px}
+ .wrap{width:calc(100% - 22px);margin:16px auto 36px}
+ .toolbar{align-items:stretch;gap:12px}
+ h1{font-size:22px}
+ .toolbar>div:first-child{width:100%}
+ .stats{display:grid;grid-template-columns:1fr auto;align-items:center}
+ .panel{padding:12px;border-radius:14px}
+ .status{font-size:11px;line-height:1.8;padding:10px}
+ .order-filters{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px 1px 12px;margin-bottom:12px}
+ .order-filters::-webkit-scrollbar{display:none}
+ .filter-button{flex:0 0 auto;white-space:nowrap;padding:8px 12px;min-height:40px;font-size:11px}
+ .filter-count{min-width:19px;height:19px}
+ .order{padding:13px;border-radius:13px}
+ .head{align-items:flex-start;gap:8px}
+ .head strong{font-size:13px;overflow-wrap:anywhere}
+ .badge{font-size:10px;white-space:nowrap}
+ .meta,.customer,.items{font-size:11px;line-height:1.9}
+ .items{padding:9px}
+ .item img{width:42px;height:42px}
+ .actions{display:grid;grid-template-columns:1fr;gap:8px}
+ .actions button{width:100%;min-height:44px;font-size:11px}
+ .empty{padding:24px 13px;font-size:12px}
+}
+@media(max-width:360px){.stats{grid-template-columns:1fr}.stats button{width:100%}}
+</style>
+
 </head>
 <body>
 <header class="top"><div><div class="brand">ELEGANT</div><small>إدارة طلبات العملاء</small></div><a class="btn" href="./owner.html?v=orders-return-20261202">العودة للوحة التحكم</a></header>
