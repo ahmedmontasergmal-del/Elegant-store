@@ -1515,7 +1515,8 @@ storeClient.channel('elegant-products-live')
   elegantRealtimeConnected=status==='SUBSCRIBED';
   if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'||status==='CLOSED')console.warn('ELEGANT live updates:',status);
  });
-setInterval(()=>{if(!elegantRealtimeConnected&&!document.hidden)loadStoreProducts()},12000);
+// Realtime updates immediately; this slower refresh is a safety net for dropped events.
+setInterval(()=>{if(!document.hidden)loadStoreProducts()},30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadStoreProducts()});
 </script>
 <script>
