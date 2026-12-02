@@ -1522,6 +1522,26 @@ body{overflow-x:hidden}
 }
 </style>
 
+<style id="elegant-faq-refinement">
+.elegant-faq-section{position:relative;overflow:hidden;background:linear-gradient(145deg,#f8fbf9 0%,#edf6f2 52%,#f8fbf9 100%)}
+.elegant-faq-section:before{content:"";position:absolute;width:340px;height:340px;border:1px solid #258f8b18;border-radius:50%;top:8%;left:-190px;pointer-events:none}
+.elegant-faq{max-width:900px;position:relative;display:grid;gap:12px}
+.elegant-faq details{border:1px solid #d8e9e3;border-radius:5px;padding:0;background:#ffffffd9;box-shadow:0 7px 22px #164c4708;transition:border-color .2s,box-shadow .2s}
+.elegant-faq details[open]{border-color:#8fc8bd;box-shadow:0 12px 28px #164c4712}
+.elegant-faq summary{list-style:none;display:flex;align-items:center;gap:15px;padding:19px 21px;color:#173f3f;font-size:13px}
+.elegant-faq summary::-webkit-details-marker{display:none}
+.elegant-faq summary>span:nth-child(2){flex:1}
+.elegant-faq .faq-number{font:12px Georgia,serif;color:#b2945d;letter-spacing:1px}
+.elegant-faq summary i{font-style:normal;font-size:19px;font-weight:400;color:#258f8b;width:28px;height:28px;border:1px solid #d6e9e3;border-radius:50%;display:grid;place-items:center;transition:transform .2s,background .2s}
+.elegant-faq details[open] summary i{transform:rotate(45deg);background:#e5f3ef}
+.elegant-faq details p{margin:0;padding:0 64px 20px;color:#687f7a;font-size:12px;line-height:2.1}
+.faq-contact{max-width:900px;margin:25px auto 0;padding:20px 24px;border:1px solid #d7e8e2;background:#eaf4f0;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.faq-contact span{font-size:12px;color:#456a65}
+.faq-contact a{font-size:12px;color:#167f79;font-weight:700}
+.faq-contact b{font-size:17px;margin-inline-start:6px}
+@media(max-width:600px){.elegant-faq-section{padding:54px 5%}.elegant-faq{gap:9px}.elegant-faq summary{padding:16px 13px;gap:10px;font-size:12px}.elegant-faq details p{padding:0 43px 17px;font-size:11px}.faq-contact{padding:16px;align-items:flex-start;flex-direction:column;gap:8px}}
+@media(prefers-reduced-motion:reduce){.elegant-faq details,.elegant-faq summary i{transition:none}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#shop">تخطي إلى المحتوى الرئيسي</a>
@@ -1557,7 +1577,15 @@ body{overflow-x:hidden}
 
 <section class="section story" id="story"><div class="storyimg"></div><div class="storycopy"><span class="eyebrow" style="color:#9b7c48">A NOTE ABOUT ELEGANCE</span><h2>أناقة تبدأ من تفصيلة</h2><p>في Elegant نؤمن أن الأناقة الحقيقية تسكن التفاصيل؛ في لمعة تلفت الانتباه، وتصميم ينسجم مع أسلوبك، وقطعة تختارينها لأنها تشبهك. نمنحك مساحة لاكتشاف مجوهرات تضيف لمسة راقية لكل لحظة.</p><p>اختاري ما يعبّر عنك، وتعرّفي على تفاصيل الخامة والحجر والمقاس قبل تأكيد طلبك. لأن اختيارك يستحق أن يكون واضحًا ومميزًا.</p><a class="goldbtn" href="#shop">تصفحي المجموعة</a></div></section>
 <section class="benefits"><div class="benefit"><div class="symbol">✧</div><h3>تفاصيل على ذوقك</h3><p>تشكيلة متنوعة تساعدك على العثور على لمستك الخاصة.</p></div><div class="benefit"><div class="symbol">◇</div><h3>كل التفاصيل تهم</h3><p>نوضح لكِ تفاصيل القطعة والخامة والمقاس قبل تأكيد الطلب.</p></div><div class="benefit"><div class="symbol">♡</div><h3>نحن على تواصل</h3><p>تواصلي معنا عبر واتساب للاستفسار ومراجعة طلبك.</p></div></section>
-<section class="section" id="faq"><div class="sectionhead"><span class="eyebrow">GOOD TO KNOW</span><h2>أسئلة شائعة</h2><p>إجابات سريعة لتكون تجربتك أوضح وأسهل.</p></div><div class="faq"><details><summary>هل الأسعار والمنتجات المعروضة نهائية؟</summary><p>لا، هذه نسخة عرض أولية. يجب استبدال أسماء المنتجات والصور والأسعار بمخزون Elegant الفعلي قبل استقبال طلبات حقيقية.</p></details><details><summary>هل الأحجار المعروضة طبيعية ومعتمدة؟</summary><p>الموقع لا يقدم أي ادعاء عن طبيعة أو مصدر أو اعتماد الأحجار التجريبية. يرجى طلب بيانات الحجر وشهادة الفحص إن توفرت من فريق المتجر قبل الشراء.</p></details><details><summary>كيف أرسل طلبي؟</summary><p>أضيفي القطع إلى الحقيبة، ثم أدخلي بيانات التواصل والعنوان. سيفتح واتساب برسالة جاهزة لتراجعيها وترسليها بنفسك.</p></details><details><summary>هل يمكنني تعديل أو إلغاء الطلب؟</summary><p>التعديل أو الإلغاء يتم بالتواصل المباشر مع المتجر عبر واتساب في هذه النسخة. لا يوجد حتى الآن نظام طلبات أو لوحة إدارة متصلة بقاعدة بيانات.</p></details></div></section>
+<section class="section elegant-faq-section" id="faq"><div class="sectionhead"><span class="eyebrow">YOUR QUESTIONS, ANSWERED</span><h2>كل ما تحبين معرفته</h2><p>تفاصيل بسيطة تساعدك تختاري وتطلبي من ELEGANT بكل وضوح.</p></div><div class="faq elegant-faq">
+<details><summary><span class="faq-number">01</span><span>إزاي أطلب قطعة من ELEGANT؟</span><i aria-hidden="true">＋</i></summary><p>اختاري القطعة واضغطي «أضيفي للحقيبة»، وبعدها افتحي الحقيبة واختاري متابعة الطلب. اكتبي بياناتك وعنوانك، ثم راجعي رسالة واتساب الجاهزة وابعتيها لنا.</p></details>
+<details><summary><span class="faq-number">02</span><span>هل تسجيل الطلب معناه إنه اتأكد؟</span><i aria-hidden="true">＋</i></summary><p>تسجيل الطلب معناه إننا استلمنا طلبك للمراجعة، لكنه مش تأكيد نهائي للبيع. هنتواصل معاكي على واتساب لمراجعة توافر القطعة وتأكيد السعر النهائي وتفاصيل التوصيل.</p></details>
+<details><summary><span class="faq-number">03</span><span>هل كل قطعة متاحة للشراء؟</span><i aria-hidden="true">＋</i></summary><p>المعروض في المتجر هو القطع المتاحة وقت التصفح. وبما إن تصميمات ELEGANT مميزة وكل قطعة لها طابعها الخاص، بنراجع التوافر مرة أخيرة قبل تأكيد الطلب.</p></details>
+<details><summary><span class="faq-number">04</span><span>أعرف سعر القطعة وتكلفة التوصيل منين؟</span><i aria-hidden="true">＋</i></summary><p>لو سعر القطعة ظاهر في صفحة المنتج هتلاقيه ضمن تفاصيلها. بعض القطع بيتم تحديد سعرها بعد التواصل، وتكلفة التوصيل بتتأكد معاكي قبل اعتماد الطلب.</p></details>
+<details><summary><span class="faq-number">05</span><span>أقدر أسأل عن الخامة أو الحجر أو المقاس؟</span><i aria-hidden="true">＋</i></summary><p>طبعًا. ابعتي لنا اسم القطعة أو صورتها على واتساب، واسألينا عن تفاصيل الخامة والحجر والمقاس قبل ما تأكدي طلبك. بنفضّل تكون كل التفاصيل واضحة ليكي من البداية.</p></details>
+<details><summary><span class="faq-number">06</span><span>ممكن أعدّل أو ألغي طلبي؟</span><i aria-hidden="true">＋</i></summary><p>لو محتاجة تعديل أو إلغاء، كلمينا على واتساب في أسرع وقت مع رقم الطلب. هنراجع حالة الطلب ونوضحلك إذا كان التعديل أو الإلغاء ما زال ممكنًا.</p></details>
+<details><summary><span class="faq-number">07</span><span>إزاي أتأكد إن الطلب اتسجل؟</span><i aria-hidden="true">＋</i></summary><p>بعد إرسال الطلب هتظهرلك رسالة برقم مرجعي، وكمان هتفتح رسالة واتساب فيها ملخص اختياراتك وبياناتك لمراجعتها وإرسالها للمتجر.</p></details>
+</div><div class="faq-contact"><span>لسه عندك سؤال؟</span><a href="https://wa.me/201277254764" target="_blank" rel="noopener noreferrer">تواصلي معانا على واتساب <b>↗</b></a></div></section>
 <section class="newsletter"><span class="eyebrow" style="color:#987847">A LITTLE NOTE FROM ELEGANT</span><h2>اختاري ما يشبهك</h2><p>ابدئي رحلتك مع دليل الأحجار، واكتشفي الرموز والألوان التي تلهم اختيارك القادم.</p><a class="goldbtn" href="#gem-guide">اكتشفي دليل الأحجار</a></section>
 </main>
 <footer class="footer"><div class="footergrid"><div><span class="brand">ELEGANT</span><p>مجوهرات بتفاصيل راقية، واختيارات تعبّر عن ذوقك. اكتشفي بصمتك الخاصة مع Elegant.</p></div><div><h4>روابط سريعة</h4><p><a href="#shop">المجموعة</a><br><a href="#discovery">اكتشف جوهرك</a><br><a href="#story">حكايتنا</a></p></div><div><h4>تواصلي معنا</h4><p>واتساب: <a href="https://wa.me/201277254764" target="_blank" rel="noopener noreferrer" aria-label="تواصلي مع Elegant عبر واتساب">01277254764</a><br>يسعدنا استقبال استفساراتك عبر واتساب</p></div></div><div class="copyright">© 2026 ELEGANT. جميع الحقوق محفوظة.</div></footer>
