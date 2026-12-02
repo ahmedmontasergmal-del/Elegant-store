@@ -132,7 +132,7 @@ function renderOrders(rows){
   const when=o.created_at?new Date(o.created_at):null;
   const date=when&&Number.isFinite(when.getTime())?when.toLocaleString('ar-EG'):'—';
   const state=['pending','confirmed','cancelled'].includes(o.status)?o.status:'pending';
-  const actions=state==='pending'?'<div class="actions"><button class="confirm" data-action="confirm" data-id="'+esc(o.id)+'">تأكيد البيع ونقل القطع للمباعة</button><button class="cancel" data-action="cancel" data-id="'+esc(o.id)+'">إلغاء الطلب</button></div>':'';
+  const actions=state==='pending'?'<div class="actions"><button class="confirm" data-action="confirm" data-id="'+esc(o.id)+'">تأكيد البيع ونقل القطع للمباعة</button><button class="cancel" data-action="cancel" data-id="'+esc(o.id)+'">إلغاء الطلب</button></div>':state==='confirmed'?'<div class="actions"><button class="cancel" data-action="cancel-confirmed" data-id="'+esc(o.id)+'">إلغاء التأكيد وإرجاع القطع للمتاحة</button></div>':'';
   return '<article class="order"><div class="head"><strong>طلب E-'+esc(String(o.id||('ORDER-'+(index+1))).slice(0,8).toUpperCase())+' · '+esc(o.customer_name||'عميل')+'</strong><span class="badge '+state+'">'+statusText(state)+'</span></div><div class="meta">'+esc(date)+' · الإجمالي: '+money(o.total)+'</div><div class="items">'+itemHtml+'</div><div class="customer"><b>بيانات العميل</b><br>الهاتف: '+esc(o.customer_phone||'—')+'<br>المنطقة: '+esc(o.customer_area||'—')+'<br>العنوان: '+esc(o.customer_address||'—')+(o.customer_notes?'<br>ملاحظات: '+esc(o.customer_notes):'')+'</div>'+actions+'</article>';
  }).join('');
 }
@@ -200,7 +200,7 @@ $('orderFilters').addEventListener('click',e=>{
 $('ordersList').addEventListener('click',async e=>{
  const button=e.target.closest('button[data-action]');if(!button)return;
  const action=button.dataset.action,id=button.dataset.id;
- const promptText=action==='confirm'?'تأكيد البيع؟ سيتم نقل القطع الموجودة في هذا الطلب إلى قائمة المباعة.':'إلغاء هذا الطلب؟';
+ const promptText=action==='confirm'?'تأكيد البيع؟ سيتم نقل القطع الموجودة في هذا الطلب إلى قائمة المباعة.':action==='cancel-confirmed'?'إلغاء تأكيد البيع؟ سيتم إرجاع القطع إلى المنتجات المتاحة، مع الحفاظ على حالة إخفاء/ظهور كل قطعة.':'إلغاء هذا الطلب؟';
  if(!confirm(promptText))return;
  button.disabled=true;
  try{
