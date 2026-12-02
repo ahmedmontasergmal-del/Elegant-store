@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="elegant-admin-version" content="2026-12-02-orders-visible-v3">
 <title>لوحة تحكم ELEGANT</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -73,7 +73,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.2;z-i
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
 .orders-list{display:grid;gap:12px}
-#ordersPanel.orders-panel-open{display:block!important;visibility:visible!important;opacity:1!important;min-height:150px}#ordersPanel.orders-panel-open #ordersList{display:grid!important;visibility:visible!important}
+#ordersPanel{display:block!important;visibility:visible!important;opacity:1!important;min-height:160px;width:100%;position:relative;z-index:2;clear:both}#ordersPanel.hidden{display:block!important}#ordersPanel #ordersList{display:grid!important;visibility:visible!important;min-height:70px}
 .order-card{background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(239,247,243,.9));border:1px solid #d5e5dd;border-inline-start:4px solid #b89a61;border-radius:13px;padding:16px;box-shadow:0 8px 24px rgba(8,47,50,.07);transition:transform .2s,box-shadow .2s}
 .order-card:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(8,47,50,.12)}
 .order-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
@@ -109,7 +109,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.2;z-i
 <button class="primary" id="saveProduct">حفظ المنتج</button><button type="button" class="tab hidden" id="cancelEdit" style="width:100%;margin-top:8px">إلغاء التعديل</button><div class="message" id="formMessage" role="status"></div>
 </form></section><section><div class="box" style="margin-bottom:12px"><div class="toolbar" style="margin:0"><b id="listTitle">المنتجات المتاحة</b><span class="hint" id="count"></span></div>
 <div class="list-tools"><input id="productSearch" type="search" placeholder="ابحث باسم المنتج أو التصنيف..."><select id="categoryFilter" aria-label="تصفية حسب التصنيف"><option value="all">كل التصنيفات</option><option value="necklace">عقد</option><option value="bracelet">إسورة</option><option value="ring">خاتم</option><option value="earrings">حلق</option><option value="other">أخرى</option></select><select id="sortProducts" aria-label="ترتيب المنتجات"><option value="newest">الأحدث أولًا</option><option value="oldest">الأقدم أولًا</option><option value="priceHigh">السعر: الأعلى</option><option value="priceLow">السعر: الأقل</option><option value="name">الاسم: أ-ي</option></select></div></div><div id="productList" class="products"></div></section></div>
-<section id="ordersPanel" class="box hidden" style="margin-top:18px">
+<section id="ordersPanel" class="box orders-panel-open" style="display:block!important;visibility:visible!important;margin-top:18px">
  <div class="toolbar" style="margin:0 0 14px"><div><h2 style="margin:0">طلبات العملاء</h2><span class="hint" id="ordersCount">—</span><div class="hint" id="ordersSyncStatus" role="status">جارٍ الاتصال بالطلبات...</div></div><button class="tab" id="refreshOrders" type="button">تحديث الطلبات</button></div>
  <div id="ordersList" class="orders-list"><div class="empty">اضغط تحديث الطلبات لعرض الطلبات.</div></div>
 </section></main>
@@ -138,21 +138,16 @@ function showOrdersPanel(){
  panel.classList.remove('hidden');
  panel.classList.add('orders-panel-open');
  panel.style.setProperty('display','block','important');
- panel.style.visibility='visible';
+ panel.style.setProperty('visibility','visible','important');
  panel.setAttribute('aria-hidden','false');
 }
 function hideOrdersPanel(){
- const panel=$('ordersPanel');
- if(!panel)return;
- panel.classList.remove('orders-panel-open');
- panel.classList.add('hidden');
- panel.hidden=true;
- panel.style.removeProperty('display');
- panel.style.removeProperty('visibility');
- panel.setAttribute('aria-hidden','true');
+ // Keep customer orders mounted and visible; hiding this section caused the missing-details issue.
+ showOrdersPanel();
 }
 function orderStatusLabel(status){return status==='confirmed'?'تم تأكيد البيع':status==='cancelled'?'ملغي':'بانتظار المراجعة'}
 function renderOrders(){
+ showOrdersPanel();
  const countNode=$('ordersCount'),tabCountNode=$('ordersTabCount'),listNode=$('ordersList');
  if(countNode)countNode.textContent=allOrders.length+' طلب';
  if(tabCountNode)tabCountNode.textContent=allOrders.length;
@@ -249,7 +244,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&currentUs
 window.addEventListener('focus',()=>{if(currentUser)void refreshDashboardData('إعادة التركيز')});
 window.addEventListener('online',()=>{if(currentUser){watchDashboardChanges();void refreshDashboardData('عودة الاتصال بالإنترنت')}});
 async function loadOrders(){
- if($('ordersTab').classList.contains('active'))showOrdersPanel();
+ showOrdersPanel();
  const seq=++ordersLoadSequence;
  $('ordersList').innerHTML='<div class="empty">جارٍ تحميل الطلبات...</div>';
  setOrdersStatus('جارٍ جلب الطلبات من قاعدة البيانات...');
@@ -290,7 +285,7 @@ $('ordersTab').addEventListener('click',async()=>{
 });
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{
  $('ordersTab').classList.remove('active');
- hideOrdersPanel();
+ showOrdersPanel();
  $('productsPanel').classList.remove('hidden');
 }));
 $('refreshOrders').addEventListener('click',()=>void refreshDashboardData('تحديث يدوي للطلبات'));
