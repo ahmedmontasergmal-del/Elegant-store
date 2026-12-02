@@ -26,7 +26,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.2;z-i
 .tabs{gap:9px}
 .tab{border-radius:9px;padding:10px 16px;background:rgba(255,255,255,.72);border-color:rgba(19,68,64,.13);box-shadow:0 3px 12px rgba(17,57,52,.035);transition:transform .22s,background .22s,color .22s,box-shadow .22s}
 .tab:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(17,57,52,.09)}
-.tab.active{background:linear-gradient(135deg,#0b3437,#14645e);border-color:#bda16d;box-shadow:0 7px 18px rgba(8,47,50,.18),inset 0 1px rgba(255,255,255,.12)}
+.tab.active{background:linear-gradient(135deg,#0b3437,#14645e);border-color:#bda16d;box-shadow:0 7px 18px rgba(8,47,50,.18),inset 0 1px rgba(255,255,255,.12)}.tab-count{display:inline-flex;min-width:20px;height:20px;align-items:center;justify-content:center;margin-inline-start:5px;padding:0 5px;border-radius:20px;background:#e8f0eb;color:#17675f;font-size:10px;font-weight:800}.tab.active .tab-count{background:rgba(255,255,255,.17);color:#f1dfb7}
 .stats{gap:15px;margin:0 0 24px}
 .stat{position:relative;isolation:isolate;overflow:hidden;border:1px solid rgba(255,255,255,.85);border-radius:14px;padding:19px 20px;background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(239,247,242,.86));box-shadow:0 10px 28px rgba(16,59,55,.07),inset 0 1px rgba(255,255,255,.9);transform-style:preserve-3d;transition:transform .2s ease,box-shadow .25s}
 .stat:before{content:"";position:absolute;z-index:-1;width:110px;height:110px;border-radius:50%;left:-42px;bottom:-65px;background:radial-gradient(circle,rgba(203,177,124,.22),transparent 70%)}
@@ -91,7 +91,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.2;z-i
 <label class="field">البريد الإلكتروني<input id="email" type="email" autocomplete="username" required placeholder="البريد المسجل في المتجر"></label>
 <label class="field">كلمة المرور<input id="password" type="password" autocomplete="current-password" required></label>
 <button class="primary" id="loginButton">تسجيل الدخول</button><div class="message" id="loginMessage" role="status"></div></form></main>
-<main id="dashboard" class="wrap hidden"><div class="toolbar"><h1>إدارة المنتجات</h1><div class="tabs"><button class="tab active" data-view="available">المتاحة</button><button class="tab" data-view="sold">المباعة</button><button class="tab" data-view="hidden">المخفية</button><button class="tab" data-view="all">كل المنتجات</button><button class="tab" id="ordersTab">طلبات العملاء</button><button class="tab" id="exportCsv">تصدير CSV</button></div></div>
+<main id="dashboard" class="wrap hidden"><div class="toolbar"><h1>إدارة المنتجات</h1><div class="tabs"><button class="tab active" data-view="available">المتاحة <span class="tab-count" id="tabAvailableCount">—</span></button><button class="tab" data-view="sold">المباعة <span class="tab-count" id="tabSoldCount">—</span></button><button class="tab" data-view="hidden">المخفية <span class="tab-count" id="tabHiddenCount">—</span></button><button class="tab" data-view="all">كل المنتجات <span class="tab-count" id="tabAllCount">—</span></button><button class="tab" id="ordersTab">طلبات العملاء <span class="tab-count" id="ordersTabCount">—</span></button><button class="tab" id="exportCsv">تصدير CSV</button></div></div>
 <div class="dashboard-sync-bar" id="dashboardSyncBar" data-state="loading" role="status"><span class="sync-dot"></span><span id="dashboardSyncStatus">جارٍ ربط المتجر ولوحة التحكم...</span><button class="tab" id="refreshDashboard" type="button">مزامنة كل البيانات الآن</button></div>
 <section class="stats" aria-label="ملخص المتجر"><div class="stat"><span>إجمالي المنتجات</span><b id="statTotal">—</b></div><div class="stat"><span>المتاحة للبيع</span><b id="statAvailable">—</b></div><div class="stat"><span>القطع المباعة</span><b id="statSold">—</b></div><div class="stat"><span>تحتاج تحديد سعر</span><b id="statUnpriced">—</b></div></section>
 <div id="productsPanel"><div class="layout"><section class="box"><h2 id="formTitle">إضافة منتج جديد</h2><form id="productForm">
@@ -133,6 +133,7 @@ let allOrders=[];
 function orderStatusLabel(status){return status==='confirmed'?'تم تأكيد البيع':status==='cancelled'?'ملغي':'بانتظار المراجعة'}
 function renderOrders(){
  $('ordersCount').textContent=allOrders.length+' طلب';
+ $('ordersTabCount').textContent=allOrders.length;
  $('ordersList').innerHTML=allOrders.length?allOrders.map(o=>{
   const items=Array.isArray(o.items)?o.items:[];
   const itemHtml=items.map(x=>'<div>• '+escapeHtml(x.name||'منتج')+' × '+Number(x.quantity||1)+' — '+(Number(x.price)>0?money(Number(x.price)*Number(x.quantity||1)):'السعر عند التواصل')+'</div>').join('');
@@ -263,7 +264,19 @@ async function loadProducts(){
  if(error){$('productList').innerHTML='<div class="empty">تعذر تحميل المنتجات: '+escapeHtml(error.message)+'</div>';console.error('ELEGANT loadProducts failed:',error);return false}
  allProducts=data||[];renderList();return true;
 }
-function renderStats(){$('statTotal').textContent=allProducts.length;$('statAvailable').textContent=allProducts.filter(p=>p.is_active&&p.is_available).length;$('statSold').textContent=allProducts.filter(p=>!p.is_available).length;$('statUnpriced').textContent=allProducts.filter(p=>Number(p.price)<=0).length}
+function renderStats(){
+ const available=allProducts.filter(p=>p.is_active&&p.is_available).length;
+ const sold=allProducts.filter(p=>!p.is_available).length;
+ const hidden=allProducts.filter(p=>!p.is_active).length;
+ $('statTotal').textContent=allProducts.length;
+ $('statAvailable').textContent=available;
+ $('statSold').textContent=sold;
+ $('statUnpriced').textContent=allProducts.filter(p=>Number(p.price)<=0).length;
+ $('tabAvailableCount').textContent=available;
+ $('tabSoldCount').textContent=sold;
+ $('tabHiddenCount').textContent=hidden;
+ $('tabAllCount').textContent=allProducts.length;
+}
 function renderList(){renderStats();const term=$('productSearch').value.trim().toLowerCase(),category=$('categoryFilter').value,sort=$('sortProducts').value;let rows=allProducts.filter(p=>currentView==='all'||(currentView==='sold'?!p.is_available:currentView==='hidden'?!p.is_active:p.is_active&&p.is_available));rows=rows.filter(p=>(category==='all'||p.category===category)&&(!term||(String(p.name||'')+' '+String(p.name_en||'')+' '+String(p.category||'')).toLowerCase().includes(term)));rows.sort((a,b)=>sort==='oldest'?new Date(a.created_at)-new Date(b.created_at):sort==='priceHigh'?Number(b.price||0)-Number(a.price||0):sort==='priceLow'?Number(a.price||0)-Number(b.price||0):sort==='name'?String(a.name||'').localeCompare(String(b.name||''),'ar'):new Date(b.created_at)-new Date(a.created_at));$('listTitle').textContent=currentView==='sold'?'المنتجات المباعة':currentView==='hidden'?'المنتجات المخفية':currentView==='all'?'كل المنتجات':'المنتجات المتاحة';$('count').textContent=rows.length+' من '+allProducts.length+' منتج';$('productList').innerHTML=rows.length?rows.map(p=>{const img=(p.images&&p.images[0])||p.image_url||'';return '<article class="product"><img src="'+escapeHtml(img)+'" alt=""><div class="product-info"><b>'+escapeHtml(p.name)+'</b><small>'+(Number(p.price)>0?money(p.price):'السعر عند التواصل')+' · '+escapeHtml(p.category)+'</small><span class="status '+(!p.is_available?'sold':!p.is_active?'hidden-status':'')+'">'+(!p.is_available&&!p.is_active?'مباع · مخفي':!p.is_available?'تم البيع':!p.is_active?'مخفي عن المتجر':'متاح')+'</span><div class="actions"><button data-action="edit" data-id="'+escapeHtml(p.id)+'">تعديل</button><button data-action="toggle" data-id="'+escapeHtml(p.id)+'">'+(p.is_available?'تم البيع':'إرجاع للمتاح')+'</button><button data-action="visibility" data-id="'+escapeHtml(p.id)+'">'+(p.is_active?'إخفاء':'إظهار في المتجر')+'</button><button class="danger" data-action="delete" data-id="'+escapeHtml(p.id)+'">حذف</button></div></div></article>'}).join(''):'<div class="empty">لا توجد منتجات مطابقة. جرّب تغيير البحث أو الفلاتر.</div>'}
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-view]').forEach(x=>x.classList.remove('active'));b.classList.add('active');currentView=b.dataset.view;renderList()}));$('productSearch').addEventListener('input',renderList);$('categoryFilter').addEventListener('change',renderList);$('sortProducts').addEventListener('change',renderList);
 $('exportCsv').addEventListener('click',()=>{const headers=['الاسم','الاسم بالإنجليزية','التصنيف','السعر بالجنيه','الحالة','ظاهر بالمتجر','وصف المنتج','الخامة'];const rows=allProducts.map(p=>[p.name,p.name_en,p.category,p.price,!p.is_available?'مباع':'متاح',p.is_active?'نعم':'لا',p.description,p.stone]);const csv='\uFEFF'+[headers,...rows].map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='ELEGANT-products.csv';a.click();URL.revokeObjectURL(url)});
