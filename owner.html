@@ -70,15 +70,29 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.2;z-i
 @media(max-width:850px){.wrap{padding:0 16px}.stats{gap:10px}.stat{border-radius:11px}}
 @media(max-width:520px){.top{padding:15px 4%}.wrap{padding:0 12px;margin:18px auto}.toolbar h1{font-size:22px}.tabs{width:100%}.tab{padding:9px 11px}.box{padding:16px;border-radius:12px}.stats{gap:8px}.stat{padding:13px}.stat b{font-size:24px}.product{border-radius:11px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+.orders-list{display:grid;gap:12px}
+.order-card{background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(239,247,243,.9));border:1px solid #d5e5dd;border-inline-start:4px solid #b89a61;border-radius:13px;padding:16px;box-shadow:0 8px 24px rgba(8,47,50,.07);transition:transform .2s,box-shadow .2s}
+.order-card:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(8,47,50,.12)}
+.order-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.order-head b{color:#173f3c;font-size:15px}
+.order-meta,.order-items,.order-customer{font-size:12px;color:#536b65;line-height:1.9;margin-top:8px}
+.order-status{display:inline-block;padding:5px 10px;border-radius:20px;background:#fff0cf;color:#815c1e;font-size:11px}
+.order-status.confirmed{background:#dff3e9;color:#176347}
+.order-status.cancelled{background:#fbe5e8;color:#9a3d4b}
+.order-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.order-actions button{padding:9px 13px;border-radius:8px}
+.order-actions .confirm-order{background:#174e47;color:white;border:0}
+.order-actions .cancel-order{background:#fff;border:1px solid #e2c6c9;color:#9a3d4b}
 </style></head><body>
 <header class="top"><div><div class="brand">ELEGANT</div><small>لوحة إدارة المنتجات</small></div><button id="logout" class="hidden">تسجيل الخروج</button></header>
 <main id="loginView" class="login"><h1>ELEGANT</h1><p>دخول المالك لإدارة المتجر</p><form id="loginForm">
 <label class="field">البريد الإلكتروني<input id="email" type="email" autocomplete="username" required placeholder="البريد المسجل في المتجر"></label>
 <label class="field">كلمة المرور<input id="password" type="password" autocomplete="current-password" required></label>
 <button class="primary" id="loginButton">تسجيل الدخول</button><div class="message" id="loginMessage" role="status"></div></form></main>
-<main id="dashboard" class="wrap hidden"><div class="toolbar"><h1>إدارة المنتجات</h1><div class="tabs"><button class="tab active" data-view="available">المتاحة</button><button class="tab" data-view="sold">المباعة</button><button class="tab" data-view="hidden">المخفية</button><button class="tab" data-view="all">كل المنتجات</button><button class="tab" id="exportCsv">تصدير CSV</button></div></div>
+<main id="dashboard" class="wrap hidden"><div class="toolbar"><h1>إدارة المنتجات</h1><div class="tabs"><button class="tab active" data-view="available">المتاحة</button><button class="tab" data-view="sold">المباعة</button><button class="tab" data-view="hidden">المخفية</button><button class="tab" data-view="all">كل المنتجات</button><button class="tab" id="ordersTab">طلبات العملاء</button><button class="tab" id="exportCsv">تصدير CSV</button></div></div>
 <section class="stats" aria-label="ملخص المتجر"><div class="stat"><span>إجمالي المنتجات</span><b id="statTotal">—</b></div><div class="stat"><span>المتاحة للبيع</span><b id="statAvailable">—</b></div><div class="stat"><span>القطع المباعة</span><b id="statSold">—</b></div><div class="stat"><span>تحتاج تحديد سعر</span><b id="statUnpriced">—</b></div></section>
-<div class="layout"><section class="box"><h2 id="formTitle">إضافة منتج جديد</h2><form id="productForm">
+<div id="productsPanel"><div class="layout"><section class="box"><h2 id="formTitle">إضافة منتج جديد</h2><form id="productForm">
 <input type="hidden" id="productId">
 <label class="field">اسم المنتج بالعربي<input id="name" required maxlength="120"></label>
 <label class="field">الاسم بالإنجليزي<input id="nameEn" maxlength="120"></label>
@@ -91,7 +105,11 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.2;z-i
 <div id="imagePreview" class="preview"></div><div id="existingHint" class="hint"></div>
 <button class="primary" id="saveProduct">حفظ المنتج</button><button type="button" class="tab hidden" id="cancelEdit" style="width:100%;margin-top:8px">إلغاء التعديل</button><div class="message" id="formMessage" role="status"></div>
 </form></section><section><div class="box" style="margin-bottom:12px"><div class="toolbar" style="margin:0"><b id="listTitle">المنتجات المتاحة</b><span class="hint" id="count"></span></div>
-<div class="list-tools"><input id="productSearch" type="search" placeholder="ابحث باسم المنتج أو التصنيف..."><select id="categoryFilter" aria-label="تصفية حسب التصنيف"><option value="all">كل التصنيفات</option><option value="necklace">عقد</option><option value="bracelet">إسورة</option><option value="ring">خاتم</option><option value="earrings">حلق</option><option value="other">أخرى</option></select><select id="sortProducts" aria-label="ترتيب المنتجات"><option value="newest">الأحدث أولًا</option><option value="oldest">الأقدم أولًا</option><option value="priceHigh">السعر: الأعلى</option><option value="priceLow">السعر: الأقل</option><option value="name">الاسم: أ-ي</option></select></div></div><div id="productList" class="products"></div></section></div></main>
+<div class="list-tools"><input id="productSearch" type="search" placeholder="ابحث باسم المنتج أو التصنيف..."><select id="categoryFilter" aria-label="تصفية حسب التصنيف"><option value="all">كل التصنيفات</option><option value="necklace">عقد</option><option value="bracelet">إسورة</option><option value="ring">خاتم</option><option value="earrings">حلق</option><option value="other">أخرى</option></select><select id="sortProducts" aria-label="ترتيب المنتجات"><option value="newest">الأحدث أولًا</option><option value="oldest">الأقدم أولًا</option><option value="priceHigh">السعر: الأعلى</option><option value="priceLow">السعر: الأقل</option><option value="name">الاسم: أ-ي</option></select></div></div><div id="productList" class="products"></div></section></div>
+<section id="ordersPanel" class="box hidden" style="margin-top:18px">
+ <div class="toolbar" style="margin:0 0 14px"><div><h2 style="margin:0">طلبات العملاء</h2><span class="hint" id="ordersCount">—</span></div><button class="tab" id="refreshOrders" type="button">تحديث الطلبات</button></div>
+ <div id="ordersList" class="orders-list"><div class="empty">اضغط تحديث الطلبات لعرض الطلبات.</div></div>
+</section></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./supabase-config.js"></script>
 <script>
 const $=id=>document.getElementById(id),client=window.supabase.createClient(window.ELEGANT_SUPABASE_URL,window.ELEGANT_SUPABASE_ANON_KEY);
@@ -104,6 +122,47 @@ function showDashboard(){ $('loginView').classList.add('hidden');$('dashboard').
 async function handleSession(){const {data}=await client.auth.getSession();if(!data.session)return;const user=data.session.user;if(await isAdmin(user)){currentUser=user;showDashboard()}else{await client.auth.signOut();message('loginMessage','الحساب ده مش مسموح له بإدارة المتجر.')}}
 $('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginButton').disabled=true;message('loginMessage','جارٍ التحقق من الحساب...');try{const {data,error}=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;if(!await isAdmin(data.user)){await client.auth.signOut();throw new Error('الحساب ده مش مسموح له بإدارة المتجر.')}currentUser=data.user;message('loginMessage','');showDashboard()}catch(err){message('loginMessage',err.message||'تعذر تسجيل الدخول.')}finally{$('loginButton').disabled=false}});
 $('logout').addEventListener('click',async()=>{await client.auth.signOut();currentUser=null;$('dashboard').classList.add('hidden');$('loginView').classList.remove('hidden');$('logout').classList.add('hidden');$('password').value=''});
+
+let allOrders=[];
+function orderStatusLabel(status){return status==='confirmed'?'تم تأكيد البيع':status==='cancelled'?'ملغي':'بانتظار المراجعة'}
+function renderOrders(){
+ $('ordersCount').textContent=allOrders.length+' طلب';
+ $('ordersList').innerHTML=allOrders.length?allOrders.map(o=>{
+  const items=Array.isArray(o.items)?o.items:[];
+  const itemHtml=items.map(x=>'<div>• '+escapeHtml(x.name||'منتج')+' × '+Number(x.quantity||1)+' — '+(Number(x.price)>0?money(Number(x.price)*Number(x.quantity||1)):'السعر عند التواصل')+'</div>').join('');
+  const date=new Date(o.created_at).toLocaleString('ar-EG');
+  const status=o.status||'pending';
+  return '<article class="order-card"><div class="order-head"><b>طلب E-'+escapeHtml(String(o.id).slice(0,8).toUpperCase())+' · '+escapeHtml(o.customer_name)+'</b><span class="order-status '+escapeHtml(status)+'">'+orderStatusLabel(status)+'</span></div><div class="order-meta">'+escapeHtml(date)+' · الإجمالي: '+money(o.total)+'</div><div class="order-items">'+itemHtml+'</div><div class="order-customer">الهاتف: '+escapeHtml(o.customer_phone)+'<br>المنطقة: '+escapeHtml(o.customer_area)+'<br>العنوان: '+escapeHtml(o.customer_address)+(o.customer_notes?'<br>ملاحظات: '+escapeHtml(o.customer_notes):'')+'</div>'+(status==='pending'?'<div class="order-actions"><button class="confirm-order" data-order-action="confirm" data-id="'+escapeHtml(o.id)+'">تأكيد البيع ونقل المنتجات للمباعة</button><button class="cancel-order" data-order-action="cancel" data-id="'+escapeHtml(o.id)+'">إلغاء الطلب</button></div>':'')+'</article>'
+ }).join(''):'<div class="empty">لا توجد طلبات حتى الآن.</div>';
+}
+async function loadOrders(){
+ $('ordersList').innerHTML='<div class="empty">جارٍ تحميل الطلبات...</div>';
+ const {data,error}=await client.from('store_orders').select('*').order('created_at',{ascending:false});
+ if(error){$('ordersList').innerHTML='<div class="empty">تعذر تحميل الطلبات: '+escapeHtml(error.message)+'</div>';return}
+ allOrders=data||[];renderOrders();
+}
+$('ordersTab').addEventListener('click',async()=>{
+ document.querySelectorAll('[data-view]').forEach(x=>x.classList.remove('active'));
+ $('ordersTab').classList.add('active');
+ $('productsPanel').classList.add('hidden');$('ordersPanel').classList.remove('hidden');
+ await loadOrders();
+});
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{
+ $('ordersTab').classList.remove('active');$('ordersPanel').classList.add('hidden');$('productsPanel').classList.remove('hidden');
+}));
+$('refreshOrders').addEventListener('click',loadOrders);
+$('ordersList').addEventListener('click',async e=>{
+ const b=e.target.closest('button[data-order-action]');if(!b)return;
+ const action=b.dataset.orderAction,id=b.dataset.id;
+ if(action==='confirm'&&!confirm('تأكيد البيع؟ سيتم نقل المنتجات الموجودة في الطلب إلى قائمة المباعة وإخفاؤها من المتجر.'))return;
+ if(action==='cancel'&&!confirm('إلغاء هذا الطلب؟'))return;
+ b.disabled=true;
+ const {error}=await client.rpc(action==='confirm'?'confirm_store_order':'cancel_store_order',{p_order_id:id});
+ if(error){alert(error.message);b.disabled=false;return}
+ await Promise.all([loadOrders(),loadProducts()]);
+ if(action==='confirm'){$('ordersTab').classList.add('active');$('ordersPanel').classList.remove('hidden');$('productsPanel').classList.add('hidden')}
+});
+
 async function loadProducts(){const {data,error}=await client.from('products').select('*').order('created_at',{ascending:false});if(error){$('productList').innerHTML='<div class="empty">تعذر تحميل المنتجات: '+escapeHtml(error.message)+'</div>';return}allProducts=data||[];renderList()}
 function renderStats(){$('statTotal').textContent=allProducts.length;$('statAvailable').textContent=allProducts.filter(p=>p.is_active&&p.is_available).length;$('statSold').textContent=allProducts.filter(p=>!p.is_available).length;$('statUnpriced').textContent=allProducts.filter(p=>Number(p.price)<=0).length}
 function renderList(){renderStats();const term=$('productSearch').value.trim().toLowerCase(),category=$('categoryFilter').value,sort=$('sortProducts').value;let rows=allProducts.filter(p=>currentView==='all'||(currentView==='sold'?!p.is_available:currentView==='hidden'?!p.is_active:p.is_active&&p.is_available));rows=rows.filter(p=>(category==='all'||p.category===category)&&(!term||(String(p.name||'')+' '+String(p.name_en||'')+' '+String(p.category||'')).toLowerCase().includes(term)));rows.sort((a,b)=>sort==='oldest'?new Date(a.created_at)-new Date(b.created_at):sort==='priceHigh'?Number(b.price||0)-Number(a.price||0):sort==='priceLow'?Number(a.price||0)-Number(b.price||0):sort==='name'?String(a.name||'').localeCompare(String(b.name||''),'ar'):new Date(b.created_at)-new Date(a.created_at));$('listTitle').textContent=currentView==='sold'?'المنتجات المباعة':currentView==='hidden'?'المنتجات المخفية':currentView==='all'?'كل المنتجات':'المنتجات المتاحة';$('count').textContent=rows.length+' من '+allProducts.length+' منتج';$('productList').innerHTML=rows.length?rows.map(p=>{const img=(p.images&&p.images[0])||p.image_url||'';return '<article class="product"><img src="'+escapeHtml(img)+'" alt=""><div class="product-info"><b>'+escapeHtml(p.name)+'</b><small>'+(Number(p.price)>0?money(p.price):'السعر عند التواصل')+' · '+escapeHtml(p.category)+'</small><span class="status '+(!p.is_available?'sold':!p.is_active?'hidden-status':'')+'">'+(!p.is_available?'تم البيع':p.is_active?'متاح':'مخفي عن المتجر')+'</span><div class="actions"><button data-action="edit" data-id="'+escapeHtml(p.id)+'">تعديل</button><button data-action="toggle" data-id="'+escapeHtml(p.id)+'">'+(p.is_available?'تم البيع':'إرجاع للمتاح')+'</button><button data-action="visibility" data-id="'+escapeHtml(p.id)+'">'+(p.is_active?'إخفاء':'إظهار في المتجر')+'</button><button class="danger" data-action="delete" data-id="'+escapeHtml(p.id)+'">حذف</button></div></div></article>'}).join(''):'<div class="empty">لا توجد منتجات مطابقة. جرّب تغيير البحث أو الفلاتر.</div>'}
