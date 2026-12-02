@@ -118,7 +118,7 @@ const money=n=>new Intl.NumberFormat('ar-EG').format(Number(n)||0)+' ج.م';
 function message(id,text){$(id).textContent=text||''}
 function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 async function isAdmin(user){const {data,error}=await client.from('admin_users').select('user_id').eq('user_id',user.id).maybeSingle();return !error&&!!data}
-function showDashboard(){ $('loginView').classList.add('hidden');$('dashboard').classList.remove('hidden');$('logout').classList.remove('hidden');loadProducts();watchOrders() }
+function showDashboard(){ $('loginView').classList.add('hidden');$('dashboard').classList.remove('hidden');$('logout').classList.remove('hidden');loadProducts();loadOrders();watchOrders() }
 async function handleSession(){const {data}=await client.auth.getSession();if(!data.session)return;const user=data.session.user;if(await isAdmin(user)){currentUser=user;showDashboard()}else{await client.auth.signOut();message('loginMessage','الحساب ده مش مسموح له بإدارة المتجر.')}}
 $('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginButton').disabled=true;message('loginMessage','جارٍ التحقق من الحساب...');try{const {data,error}=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;if(!await isAdmin(data.user)){await client.auth.signOut();throw new Error('الحساب ده مش مسموح له بإدارة المتجر.')}currentUser=data.user;message('loginMessage','');showDashboard()}catch(err){message('loginMessage',err.message||'تعذر تسجيل الدخول.')}finally{$('loginButton').disabled=false}});
 $('logout').addEventListener('click',async()=>{await client.auth.signOut();currentUser=null;$('dashboard').classList.add('hidden');$('loginView').classList.remove('hidden');$('logout').classList.add('hidden');$('password').value=''});
@@ -140,7 +140,7 @@ function watchOrders(){
  if(ordersRealtimeChannel)return;
  ordersRealtimeChannel=client.channel('elegant-orders-live')
   .on('postgres_changes',{event:'*',schema:'public',table:'store_orders'},()=>{
-   if(!$('ordersPanel').classList.contains('hidden'))loadOrders();
+   loadOrders();
   }).subscribe();
 }
 async function loadOrders(){
