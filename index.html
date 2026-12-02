@@ -1735,15 +1735,19 @@ function getGemProductMatches(profile,category){
   const color=(profile.colorTerms||[]).filter(function(term){return searchable.includes(quizNormalize(term))});
   const style=(profile.styleTerms||[]).filter(function(term){return searchable.includes(quizNormalize(term))});
   const categoryMatch=category&&category!=='all'&&product.category===category;
-  return {product:product,exact:exact.length,color:color.length,style:style.length,score:exact.length*20+color.length*3+style.length+(categoryMatch?6:0)-(category&&category!=='all'&&!categoryMatch?2:0)};
+  return {product:product,exact:exact.length,color:color.length,style:style.length,categoryMatch:!!categoryMatch,score:exact.length*20+color.length*3+style.length+(categoryMatch?6:0)};
  }).filter(function(item){return item.exact||item.color||item.style});
- const hasExact=ranked.some(function(item){return item.exact>0});
- let candidates=hasExact?ranked.filter(function(item){return item.exact>0}):ranked.filter(function(item){return item.color||item.style});
- if(category&&category!=='all'&&candidates.some(function(item){return item.product.category===category})){
-  candidates=candidates.filter(function(item){return item.product.category===category});
- }
+ const exactAll=ranked.filter(function(item){return item.exact>0});
+ const exactPreferred=category&&category!=='all'?exactAll.filter(function(item){return item.categoryMatch}):exactAll;
+ let candidates,exactMode;
+ if(exactPreferred.length){candidates=exactPreferred;exactMode=true}
+ else if(category&&category!=='all'){
+  const colorPreferred=ranked.filter(function(item){return item.categoryMatch&&(item.color||item.style)});
+  if(colorPreferred.length){candidates=colorPreferred;exactMode=false}
+  else{candidates=exactAll.length?exactAll:ranked.filter(function(item){return item.color||item.style});exactMode=exactAll.length>0}
+ }else{candidates=exactAll.length?exactAll:ranked.filter(function(item){return item.color||item.style});exactMode=exactAll.length>0}
  candidates.sort(function(a,b){return b.score-a.score});
- return {items:candidates.slice(0,3).map(function(item){return item.product}),exact:hasExact};
+ return {items:candidates.slice(0,3).map(function(item){return item.product}),exact:exactMode};
 }
 function renderQuizProducts(matches){
  if(!matches.items.length)return '<div class="quiz-products-empty"><span>✧</span><b>الحجر الأقرب لذوقك اتحدد — لكن لا توجد قطعة متاحة مطابقة له حاليًا.</b><p>تصفحي المجموعة كاملة، فقد تجدين تصميمًا آخر يعبّر عن نفس الألوان والأسلوب.</p><button type="button" onclick="closeQuiz();document.getElementById(\'shop\').scrollIntoView({behavior:\'smooth\'})">استكشفي المجموعة</button></div>';
