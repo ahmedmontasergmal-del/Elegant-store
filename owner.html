@@ -282,15 +282,8 @@ async function loadOrders(){
   return false;
  }
 }
-$('ordersTab').addEventListener('click',async()=>{
- document.querySelectorAll('[data-view]').forEach(x=>x.classList.remove('active'));
- $('ordersTab').classList.add('active');
- $('productsPanel').classList.add('hidden');
- showOrdersPanel();
- setOrdersStatus('قسم الطلبات مفتوح — جارٍ تحميل التفاصيل...');
- $('ordersList').innerHTML='<div class="empty">جارٍ تحميل الطلبات...</div>';
- await loadOrders();
- $('ordersPanel').scrollIntoView({behavior:'smooth',block:'start'});
+$('ordersTab').addEventListener('click',()=>{
+ window.location.href='./orders.html?v=5e104c6c';
 });
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{
  $('ordersTab').classList.remove('active');
