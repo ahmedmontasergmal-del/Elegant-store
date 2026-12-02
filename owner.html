@@ -132,15 +132,37 @@ $('logout').addEventListener('click',async()=>{stopDashboardSync();await client.
 let allOrders=[];
 function orderStatusLabel(status){return status==='confirmed'?'تم تأكيد البيع':status==='cancelled'?'ملغي':'بانتظار المراجعة'}
 function renderOrders(){
- $('ordersCount').textContent=allOrders.length+' طلب';
- $('ordersTabCount').textContent=allOrders.length;
- $('ordersList').innerHTML=allOrders.length?allOrders.map(o=>{
-  const items=Array.isArray(o.items)?o.items:[];
-  const itemHtml=items.map(x=>'<div>• '+escapeHtml(x.name||'منتج')+' × '+Number(x.quantity||1)+' — '+(Number(x.price)>0?money(Number(x.price)*Number(x.quantity||1)):'السعر عند التواصل')+'</div>').join('');
-  const date=new Date(o.created_at).toLocaleString('ar-EG');
-  const status=o.status||'pending';
-  return '<article class="order-card"><div class="order-head"><b>طلب E-'+escapeHtml(String(o.id).slice(0,8).toUpperCase())+' · '+escapeHtml(o.customer_name)+'</b><span class="order-status '+escapeHtml(status)+'">'+orderStatusLabel(status)+'</span></div><div class="order-meta">'+escapeHtml(date)+' · الإجمالي: '+money(o.total)+'</div><div class="order-items">'+itemHtml+'</div><div class="order-customer">الهاتف: '+escapeHtml(o.customer_phone)+'<br>المنطقة: '+escapeHtml(o.customer_area)+'<br>العنوان: '+escapeHtml(o.customer_address)+(o.customer_notes?'<br>ملاحظات: '+escapeHtml(o.customer_notes):'')+'</div>'+(status==='pending'?'<div class="order-actions"><button class="confirm-order" data-order-action="confirm" data-id="'+escapeHtml(o.id)+'">تأكيد البيع ونقل المنتجات للمباعة</button><button class="cancel-order" data-order-action="cancel" data-id="'+escapeHtml(o.id)+'">إلغاء الطلب</button></div>':'')+'</article>'
- }).join(''):'<div class="empty">لا توجد طلبات حتى الآن.</div>';
+ const countNode=$('ordersCount'),tabCountNode=$('ordersTabCount'),listNode=$('ordersList');
+ if(countNode)countNode.textContent=allOrders.length+' طلب';
+ if(tabCountNode)tabCountNode.textContent=allOrders.length;
+ if(!listNode){
+  console.error('ELEGANT: ordersList element is missing from this dashboard version');
+  setOrdersStatus('نسخة لوحة التحكم غير مكتملة — افتح الرابط المحدث للوحة الإدارة');
+  return;
+ }
+ try{
+  const cards=allOrders.map(o=>{
+   const rawItems=Array.isArray(o.items)?o.items:(typeof o.items==='string'?(()=>{try{return JSON.parse(o.items)}catch(e){return[]}})():[]);
+   const itemHtml=rawItems.map(x=>{
+    const name=x.name||x.name_ar||x.product_name||'منتج';
+    const quantity=Math.max(1,Number(x.quantity)||1);
+    const price=Number(x.price)>0?money(Number(x.price)*quantity):'السعر عند التواصل';
+    return '<div>• '+escapeHtml(name)+' × '+quantity+' — '+price+'</div>';
+   }).join('')||'<div>تفاصيل القطع غير متاحة في نسخة الطلب المحفوظة.</div>';
+   const date=o.created_at?new Date(o.created_at).toLocaleString('ar-EG'):'—';
+   const status=o.status||'pending';
+   const actions=status==='pending'
+    ?'<div class="order-actions"><button class="confirm-order" data-order-action="confirm" data-id="'+escapeHtml(o.id)+'">تأكيد البيع ونقل المنتجات للمباعة</button><button class="cancel-order" data-order-action="cancel" data-id="'+escapeHtml(o.id)+'">إلغاء الطلب</button></div>'
+    :'';
+   return '<article class="order-card"><div class="order-head"><b>طلب E-'+escapeHtml(String(o.id||'').slice(0,8).toUpperCase())+' · '+escapeHtml(o.customer_name||'عميل')+'</b><span class="order-status '+escapeHtml(status)+'">'+orderStatusLabel(status)+'</span></div><div class="order-meta">'+escapeHtml(date)+' · الإجمالي: '+money(o.total)+'</div><div class="order-items">'+itemHtml+'</div><div class="order-customer">الهاتف: '+escapeHtml(o.customer_phone||'—')+'<br>المنطقة: '+escapeHtml(o.customer_area||'—')+'<br>العنوان: '+escapeHtml(o.customer_address||'—')+(o.customer_notes?'<br>ملاحظات: '+escapeHtml(o.customer_notes):'')+'</div>'+actions+'</article>';
+  });
+  listNode.innerHTML=cards.length?cards.join(''):'<div class="empty">لا توجد طلبات حتى الآن.</div>';
+  if(cards.length)setOrdersStatus('تم عرض تفاصيل '+cards.length+' طلب — آخرها '+new Date().toLocaleTimeString('ar-EG'));
+ }catch(err){
+  console.error('ELEGANT renderOrders failed:',err);
+  listNode.innerHTML='<div class="empty">تم جلب '+allOrders.length+' طلب، لكن حدث خطأ أثناء عرض التفاصيل: '+escapeHtml(err.message||'خطأ غير معروف')+'</div>';
+  setOrdersStatus('حدث خطأ أثناء تنسيق تفاصيل الطلبات');
+ }
 }
 let ordersLoadSequence=0;
 function setOrdersStatus(message){const el=$('ordersSyncStatus');if(el)el.textContent=message}
