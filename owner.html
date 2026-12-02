@@ -73,6 +73,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.2;z-i
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
 .orders-list{display:grid;gap:12px}
+#ordersPanel.orders-panel-open{display:block!important;visibility:visible!important;opacity:1!important;min-height:150px}#ordersPanel.orders-panel-open #ordersList{display:grid!important;visibility:visible!important}
 .order-card{background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(239,247,243,.9));border:1px solid #d5e5dd;border-inline-start:4px solid #b89a61;border-radius:13px;padding:16px;box-shadow:0 8px 24px rgba(8,47,50,.07);transition:transform .2s,box-shadow .2s}
 .order-card:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(8,47,50,.12)}
 .order-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
@@ -130,6 +131,26 @@ $('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginBu
 $('logout').addEventListener('click',async()=>{stopDashboardSync();await client.auth.signOut();currentUser=null;$('dashboard').classList.add('hidden');$('loginView').classList.remove('hidden');$('logout').classList.add('hidden');$('password').value=''});
 
 let allOrders=[];
+function showOrdersPanel(){
+ const panel=$('ordersPanel');
+ if(!panel)return;
+ panel.hidden=false;
+ panel.classList.remove('hidden');
+ panel.classList.add('orders-panel-open');
+ panel.style.setProperty('display','block','important');
+ panel.style.visibility='visible';
+ panel.setAttribute('aria-hidden','false');
+}
+function hideOrdersPanel(){
+ const panel=$('ordersPanel');
+ if(!panel)return;
+ panel.classList.remove('orders-panel-open');
+ panel.classList.add('hidden');
+ panel.hidden=true;
+ panel.style.removeProperty('display');
+ panel.style.removeProperty('visibility');
+ panel.setAttribute('aria-hidden','true');
+}
 function orderStatusLabel(status){return status==='confirmed'?'تم تأكيد البيع':status==='cancelled'?'ملغي':'بانتظار المراجعة'}
 function renderOrders(){
  const countNode=$('ordersCount'),tabCountNode=$('ordersTabCount'),listNode=$('ordersList');
@@ -228,6 +249,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&currentUs
 window.addEventListener('focus',()=>{if(currentUser)void refreshDashboardData('إعادة التركيز')});
 window.addEventListener('online',()=>{if(currentUser){watchDashboardChanges();void refreshDashboardData('عودة الاتصال بالإنترنت')}});
 async function loadOrders(){
+ if($('ordersTab').classList.contains('active'))showOrdersPanel();
  const seq=++ordersLoadSequence;
  $('ordersList').innerHTML='<div class="empty">جارٍ تحميل الطلبات...</div>';
  setOrdersStatus('جارٍ جلب الطلبات من قاعدة البيانات...');
@@ -259,11 +281,17 @@ async function loadOrders(){
 $('ordersTab').addEventListener('click',async()=>{
  document.querySelectorAll('[data-view]').forEach(x=>x.classList.remove('active'));
  $('ordersTab').classList.add('active');
- $('productsPanel').classList.add('hidden');$('ordersPanel').classList.remove('hidden');
+ $('productsPanel').classList.add('hidden');
+ showOrdersPanel();
+ setOrdersStatus('قسم الطلبات مفتوح — جارٍ تحميل التفاصيل...');
+ $('ordersList').innerHTML='<div class="empty">جارٍ تحميل الطلبات...</div>';
  await loadOrders();
+ $('ordersPanel').scrollIntoView({behavior:'smooth',block:'start'});
 });
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{
- $('ordersTab').classList.remove('active');$('ordersPanel').classList.add('hidden');$('productsPanel').classList.remove('hidden');
+ $('ordersTab').classList.remove('active');
+ hideOrdersPanel();
+ $('productsPanel').classList.remove('hidden');
 }));
 $('refreshOrders').addEventListener('click',()=>void refreshDashboardData('تحديث يدوي للطلبات'));
 $('refreshDashboard').addEventListener('click',()=>void refreshDashboardData('تحديث يدوي شامل'));
