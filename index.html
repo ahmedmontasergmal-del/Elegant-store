@@ -1317,6 +1317,132 @@ header.nav{position:-webkit-sticky!important;position:sticky!important;top:0!imp
 @media(max-width:760px){.card-actions{padding:0 9px 11px;gap:7px}.card-cart-btn{font-size:10px;min-height:40px}.card .favorite-btn{width:40px;height:40px;flex-basis:40px}}
 </style>
 
+
+<style>
+/* ELEGANT PERSONAL GEMSTONE MATCH — editorial quiz and live product curation */
+.discovery-box-premium{position:relative;overflow:hidden;border:1px solid #c7a76b55;box-shadow:0 25px 65px #0003,inset 0 0 0 1px #ffffff12}
+.discovery-box-premium:before{content:"";position:absolute;inset:-35%;background:conic-gradient(from 30deg,transparent,#d4b77620,transparent 35%,#56d6c11a,transparent 65%);animation:discoveryHalo 14s linear infinite;pointer-events:none}
+.discovery-box-premium>*{position:relative}
+.discovery-mini-label{display:block;font:9px 'Playfair Display',serif;letter-spacing:2px;color:#d8c18d;margin:3px 0 12px}
+.discovery-points{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:18px 0 8px}
+.discovery-points span{padding:7px 10px;border:1px solid #c6aa7240;border-radius:30px;color:#e5d6b5;font-size:9px}
+.quiz-overlay{background:rgba(2,12,15,.86)!important;backdrop-filter:blur(14px)!important;padding:clamp(8px,2vw,22px)!important}
+.quiz-panel{width:min(900px,100%)!important;max-height:94dvh!important;padding:clamp(18px,3vw,34px)!important;border:1px solid #d2b77d88!important;border-top:3px solid #d4b77d!important;border-radius:22px!important;background:radial-gradient(ellipse at 50% 0%,#f7f8f2 0,#eef5f0 52%,#e7f0eb 100%)!important;box-shadow:0 35px 110px #000b,0 0 55px #b99a6214!important}
+.quiz-brandline{align-items:center!important;margin-bottom:20px!important;padding-bottom:14px!important;border-color:#d4e2d9!important}
+.quiz-brandline span{font-size:19px!important;letter-spacing:5px!important;color:#b18a49!important}
+.quiz-brandline i{color:#9b8354!important;letter-spacing:2px!important}
+.quiz-progress{display:block!important;margin-bottom:20px!important}
+.quiz-progress-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:9px;color:#45645d;font-size:10px}
+.quiz-progress-top b{color:#a18450;font-size:10px}
+.quiz-progress>i{display:block;height:5px;background:#d9e7df;border-radius:20px;overflow:hidden}
+.quiz-progress em{background:linear-gradient(90deg,#b99a62,#54b7a9)!important;box-shadow:0 0 12px #55ab9c55}
+.quizstep{animation:quizStepIn .42s cubic-bezier(.2,.75,.25,1) both;text-align:center}
+.quizstep>.eyebrow{margin:7px 0 7px!important;color:#9d7d48!important;font-size:9px!important;letter-spacing:2.3px!important}
+.quiz-question-number{font:600 12px 'Playfair Display',serif;color:#a78951;letter-spacing:2px;margin:6px 0}
+.quiz-question-number span{color:#9aaba4;font-size:10px}
+.quizstep h2{font-family:'Playfair Display',Cairo,serif!important;font-size:clamp(24px,3.5vw,34px)!important;color:#123f40!important;line-height:1.45!important;margin:8px 0 7px!important}
+.quiz-intro{font-size:12px!important;color:#728780!important;line-height:1.9!important;margin:0 auto 17px!important}
+.quizchoices{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px!important;margin:18px 0 16px!important}
+.quizchoice{position:relative;display:flex!important;align-items:center;gap:12px;text-align:right!important;min-height:76px!important;padding:13px 14px!important;border:1px solid #d6e5dc!important;border-radius:14px!important;background:linear-gradient(145deg,#fff,#f9fbf8)!important;color:#234d47!important;box-shadow:0 5px 16px #173c3510!important;transition:transform .25s,border-color .25s,box-shadow .25s,background .25s!important}
+.quizchoice:hover{transform:translateY(-3px);border-color:#b99a62!important;box-shadow:0 12px 25px #173c3518!important}
+.quizchoice.selected{border-color:#b99a62!important;background:linear-gradient(135deg,#f8f1e2,#e8f4ef)!important;box-shadow:0 8px 24px #b99a6225!important}
+.choice-symbol{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#f0e8d6,#e1eee7);color:#987744;font-size:20px;transition:transform .25s,background .25s}
+.quizchoice.selected .choice-symbol{transform:rotate(-8deg) scale(1.06);background:linear-gradient(145deg,#e7d3a4,#dcefe7)}
+.choice-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.choice-copy b{font-size:12px;color:#214b45}
+.choice-copy small{font-size:9px;line-height:1.6;color:#869790}
+.choice-check{width:20px;height:20px;flex:0 0 20px;display:grid;place-items:center;border-radius:50%;border:1px solid #d1ded7;color:transparent;font-size:11px;transition:all .2s}
+.quizchoice.selected .choice-check{background:#1e736b;border-color:#1e736b;color:#fff}
+.quiz-nav-row{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:520px;margin:0 auto}
+.quiz-nav-row .quiz-next{width:auto;min-width:190px;margin:0;padding:13px 22px;border-radius:8px;background:linear-gradient(110deg,#0b4a49,#167c75)!important;box-shadow:0 8px 20px #0d5b5328;transition:transform .2s,box-shadow .2s}
+.quiz-nav-row .quiz-next:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 12px 25px #0d5b5340}
+.quiz-next:disabled{opacity:.38!important}
+.quiz-privacy{font-size:9px;color:#8b9b94}
+.quiz-back{font-family:Cairo,sans-serif!important;color:#9a7d4c!important;padding:10px 14px!important}
+.quiz-skip{margin-top:7px!important;color:#94a39b!important}
+.result-hero{position:relative;overflow:hidden;padding:18px 16px 20px;margin:10px 0 18px;border:1px solid #d7e4d9;border-radius:18px;background:radial-gradient(circle at 50% 0%,#fff,#edf6f0 72%,#e5f0e9);box-shadow:inset 0 0 40px #fff9,0 12px 32px #173c350d}
+.result-hero:before,.result-hero:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #b99a6233;transform:rotate(45deg);pointer-events:none}
+.result-hero:before{top:-130px;right:-65px}.result-hero:after{bottom:-155px;left:-70px}
+.quiz-result .result-orbit{position:relative;z-index:1;width:82px;height:82px;margin:4px auto 12px;border:1px solid #c8dacc;background:radial-gradient(circle,#fff,#e6f1e9 70%,#d4e6d9);color:#987545;font-size:43px;box-shadow:0 0 0 8px #ffffff9c,0 12px 28px #183d3317}
+.result-overline{font:9px 'Playfair Display',serif;letter-spacing:2px;color:#9b8354}
+.quiz-result .result-hero h2{max-width:620px;margin:8px auto!important}
+.result-hero h2 strong{display:block;color:#0c716c;font-weight:600}
+.result-hero>p{margin:8px 0;color:#688179;font-size:12px}
+.result-gem-en{display:inline-block;margin-top:5px;color:#a48a57;font:10px 'Playfair Display',serif;letter-spacing:3px}
+.result-detail{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;margin:16px 0!important}
+.result-detail>div{padding:14px 15px!important;border:1px solid #dce8df!important;border-radius:12px;background:#ffffffd9!important;box-shadow:0 5px 15px #143b3408}
+.result-detail b{font-size:10px!important;color:#9a7e4c!important;margin-bottom:7px!important}
+.result-detail span{font-size:11px!important;line-height:1.9!important;color:#47645d!important}
+.result-match{border-right:3px solid #b99a62!important;border-radius:8px;background:linear-gradient(90deg,#e5f0e9,#f6f6ec)!important;padding:14px 16px!important;margin:14px 0!important}
+.result-match span{font-size:9px!important;color:#a18450!important}
+.result-match b{font-size:11px!important;line-height:1.9!important;color:#31584e!important}
+.quiz-nearby-gems{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:12px 14px;margin:12px 0;border:1px dashed #c7d9ce;border-radius:10px;color:#718780;background:#ffffff80}
+.quiz-nearby-gems span{font-size:9px;color:#9a7e4c}
+.quiz-nearby-gems div{font-size:10px;color:#365f55}
+.quiz-products-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:22px 0 10px;text-align:right}
+.quiz-products-head span{font:9px 'Playfair Display',serif;letter-spacing:2px;color:#9b8354}
+.quiz-products-head h3{margin:4px 0 0;font:600 20px Cairo;color:#174842}
+.quiz-products-head>small{max-width:210px;color:#82938c;font-size:9px;line-height:1.6}
+.quiz-products-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.quiz-product-card{overflow:hidden;border:1px solid #dbe7df;border-radius:13px;background:#fff;box-shadow:0 8px 22px #153b340b;transition:transform .25s,box-shadow .25s}
+.quiz-product-card:hover{transform:translateY(-4px);box-shadow:0 14px 28px #153b3418}
+.quiz-product-card>img,.quiz-product-placeholder{display:block;width:100%;height:145px;object-fit:cover;background:linear-gradient(135deg,#ecf4ee,#f9f7ef)}
+.quiz-product-placeholder{display:grid;place-items:center;color:#b59a65;font-size:36px}
+.quiz-product-info{padding:11px 12px 12px;text-align:right}
+.quiz-product-info>span{display:block;min-height:15px;color:#9b8354;font:8px 'Playfair Display',Cairo;letter-spacing:.8px}
+.quiz-product-info h4{min-height:44px;margin:6px 0;font-size:11px;line-height:1.8;color:#234a43}
+.quiz-product-info>b{font-size:10px;color:#8a744e}
+.quiz-product-actions{display:flex;gap:6px;margin-top:10px}
+.quiz-product-actions button{min-height:36px;border:1px solid #d4e3d9;border-radius:7px;background:#f6faf6;color:#275b51;font:10px Cairo;padding:6px 9px;transition:background .2s,border-color .2s}
+.quiz-product-actions button:first-child{flex:1}
+.quiz-product-actions button:last-child{width:38px;background:#174f4c;color:#fff;border-color:#174f4c;font-size:17px}
+.quiz-product-actions button:hover{border-color:#b99a62;background:#f4eddf;color:#174f4c}
+.quiz-product-actions button:last-child:hover{background:#0f6b64;color:#fff}
+.quiz-products-empty{padding:22px 16px;margin:14px 0;border:1px dashed #c8d9ce;border-radius:13px;text-align:center;background:#ffffff9c}
+.quiz-products-empty>span{font-size:28px;color:#b99a62}
+.quiz-products-empty b{display:block;margin:8px 0;color:#335f54;font-size:12px}
+.quiz-products-empty p{color:#82928b;font-size:10px;line-height:1.8}
+.quiz-products-empty button{padding:10px 18px;border:1px solid #b99a62;border-radius:7px;background:#f4ecdc;color:#24534b;font:11px Cairo}
+.quiz-disclaimer{margin:18px auto!important;max-width:700px;color:#87968f!important;font-size:9px!important;line-height:1.9!important}
+.quiz-result-actions{max-width:520px;margin:0 auto}
+.quiz-result-actions .fullbtn{border-radius:8px;background:linear-gradient(110deg,#0b4a49,#167c75);padding:13px}
+.quiz-result-actions .quiz-back{display:block;margin:5px auto}
+@keyframes quizStepIn{from{opacity:0;transform:translateY(14px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes discoveryHalo{to{transform:rotate(360deg)}}
+@media(max-width:760px){
+ .discovery-box-premium{padding:28px 18px}
+ .discovery-points{gap:6px}
+ .discovery-points span{font-size:8px;padding:6px 8px}
+ .quiz-panel{padding:20px 14px!important;border-radius:16px!important}
+ .quiz-brandline{margin-bottom:16px!important}
+ .quiz-brandline span{font-size:16px!important}
+ .quiz-brandline i{font-size:7px!important;letter-spacing:1px!important}
+ .quizchoices{grid-template-columns:1fr!important;gap:8px!important;margin:14px 0!important}
+ .quizchoice{min-height:65px!important;padding:10px 12px!important}
+ .choice-symbol{width:36px;height:36px;flex-basis:36px}
+ .quiz-nav-row .quiz-next{min-width:160px;padding:12px 14px}
+ .result-detail{grid-template-columns:1fr!important}
+ .quiz-products-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .quiz-product-card>img,.quiz-product-placeholder{height:125px}
+ .quiz-product-info h4{min-height:0}
+}
+@media(max-width:420px){
+ .quiz-products-grid{grid-template-columns:1fr}
+ .quiz-product-card{display:grid;grid-template-columns:112px minmax(0,1fr)}
+ .quiz-product-card>img,.quiz-product-placeholder{height:100%;min-height:142px}
+ .quiz-product-info{padding:10px}
+ .quiz-products-head{align-items:start;flex-direction:column}
+ .quiz-products-head>small{max-width:none}
+ .quiz-nav-row{align-items:stretch}
+ .quiz-nav-row .quiz-next{min-width:0;flex:1}
+}
+@media(prefers-reduced-motion:reduce){
+ .discovery-box-premium:before,.quizstep{animation:none!important}
+ .quizchoice,.quiz-product-card,.quiz-product-actions button{transition:none!important}
+ .quizchoice:hover,.quiz-product-card:hover{transform:none!important}
+}
+</style>
+
 </head>
 <body>
 <a class="skip-link" href="#shop">تخطي إلى المحتوى الرئيسي</a>
@@ -1326,7 +1452,7 @@ header.nav{position:-webkit-sticky!important;position:sticky!important;top:0!imp
 <section class="hero"><div class="hero-copy"><span class="eyebrow">YOUR STYLE. YOUR SIGNATURE.</span><h1>تألّقي<br><span>على طريقتكِ.</span></h1><p>تفاصيل تلفت النظر، ولمسات مستوحاة من سحر الأحجار… اختاري قطعة تضيف إلى إطلالتك حضورًا يليق بذوقك وتحكي شيئًا منك.</p><a class="goldbtn" href="#shop">اكتشفي المجموعة　↙</a></div><div class="hero-art" aria-label="صورة مجوهرات أنيقة"></div></section>
 <div class="trust"><div><strong>✧ اختيارات منتقاة</strong><small>تفاصيل نختارها بعناية</small></div><div><strong>◇ تجربة تسوق بسيطة</strong><small>من الاكتشاف حتى الطلب</small></div><div><strong>♡ لمستك الخاصة</strong><small>قطعة تعبّر عن أسلوبك</small></div></div>
 <section class="section" id="shop"><div class="sectionhead"><span class="eyebrow">THE COLLECTION</span><h2>قطع تختارها ذائقتك</h2><p>اكتشفي تشكيلتنا من القلادات والخواتم والأساور، واختاري التفاصيل الأقرب إلى أسلوبك. المنتجات والأسعار المعروضة حاليًا تجريبية، وسيتم تحديثها قبل استقبال الطلبات الفعلية.</p></div><div class="catalog-tools"><div class="filters"><button class="filter active" data-filter="all">الكل</button><button class="filter" data-filter="necklace">قلادات</button><button class="filter" data-filter="ring">خواتم</button><button class="filter" data-filter="bracelet">أساور</button></div><input class="search" id="search" placeholder="ابحثي عن قطعة أو حجر..." oninput="renderProducts()"></div><div class="grid" id="products"></div></section>
-<section class="discovery" id="discovery"><div class="discovery-copy"><span class="eyebrow">YOUR SIGNATURE STONE</span><h2>هناك حجر…<br>يشبهك أنتِ.</h2><p>أجيبي عن ثلاثة أسئلة خفيفة لنقترح عليكِ حجرًا يتماشى مع ذوقك. تجربة ترفيهية للإلهام واكتشاف اختيارات جديدة.</p></div><div class="discovery-box"><div class="spark">✧</div><h3>اكتشف جوهرك</h3><p>ذوقك له بصمته الخاصة. ابدئي التجربة واكتشفي ترشيح Elegant الأقرب إلى اختياراتك.</p><button class="lightbtn" onclick="startQuiz()">ابدئي التجربة</button></div></section>
+<section class="discovery" id="discovery"><div class="discovery-copy"><span class="eyebrow">YOUR PERSONAL GEMSTONE MATCH</span><h2>ذوقك يرشدكِ<br>إلى حجرك.</h2><p>جاوبي عن 4 أسئلة قصيرة عن ألوانك، وطابعك، والتفاصيل التي تحبينها. سنحلّل اختياراتك ونقارنها بالأحجار والقطع المتاحة فعلًا في مجموعة ELEGANT لنرشّح لكِ أقرب حجر وقطعًا تناسب أسلوبك.</p></div><div class="discovery-box discovery-box-premium"><div class="spark">✧</div><span class="discovery-mini-label">A PERSONALIZED STYLE JOURNEY</span><h3>اكتشفي بصمتك الخاصة</h3><p>تجربة تفاعلية بتفاصيل أكثر، ونتيجة مرتبطة بمنتجات المجموعة الحالية — من غير حفظ إجاباتك.</p><div class="discovery-points"><span>✦ 4 أسئلة سهلة</span><span>✦ ترشيح حسب ذوقك</span><span>✦ قطع حقيقية من المجموعة</span></div><button class="lightbtn" onclick="startQuiz()">ابدئي اكتشاف حجرك　↗</button></div></section>
 
 <section class="rough-gallery" id="stones">
  <div class="sectionhead"><span class="eyebrow">NATURE, UNFILTERED</span><h2>سحر التفاصيل… من الطبيعة</h2><p>لكل حجر تكوين يميّزه، ولكل لون سحره الخاص. شاهدي إلهامنا من تفاصيل البلورات والأحجار الخام، حيث تبدأ حكاية الجمال.</p></div>
@@ -1499,52 +1625,163 @@ document.querySelectorAll('#siteNav a').forEach(link=>link.addEventListener('cli
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const nav=document.getElementById('siteNav'),button=document.querySelector('.mobile-menu-toggle');if(nav.classList.contains('is-open')){nav.classList.remove('is-open');button.setAttribute('aria-expanded','false');button.setAttribute('aria-label','فتح القائمة');button.textContent='☰'}['cartOverlay','checkoutOverlay','quizOverlay'].forEach(id=>{const el=document.getElementById(id);if(el&&el.classList.contains('open'))closeOverlay(id)})}});
 function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2400)}
 function newsletter(e){e.preventDefault();const email=document.getElementById('newsEmail').value;if(WHATSAPP_NUMBER==='201000000000'){toast('سيتم تفعيل التواصل عند إضافة رقم واتساب المتجر');return}const msg='مرحبًا Elegant، أرغب في معرفة جديد المجموعة. بريدي: '+email;window.open('https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(msg),'_blank');toast('فتحنا رسالة جاهزة للتواصل')}
-const zodiacSigns=[
-{name:'الحمل',en:'Aries',from:321,to:419,element:'النار',trait:'مبادِرة وجريئة وتحبين البدايات',stone:'ruby'},
-{name:'الثور',en:'Taurus',from:420,to:520,element:'الأرض',trait:'عملية وذواقة وتقدّرين الجمال الثابت',stone:'emerald'},
-{name:'الجوزاء',en:'Gemini',from:521,to:620,element:'الهواء',trait:'فضولية ومرنة وتحبين التنوع',stone:'emerald'},
-{name:'السرطان',en:'Cancer',from:621,to:722,element:'الماء',trait:'حساسة وحنونة وقريبة من التفاصيل',stone:'moonstone'},
-{name:'الأسد',en:'Leo',from:723,to:822,element:'النار',trait:'حاضرة وواثقة وتحبين التميز',stone:'ruby'},
-{name:'العذراء',en:'Virgo',from:823,to:922,element:'الأرض',trait:'دقيقة وعملية وتلاحظين التفاصيل',stone:'sapphire'},
-{name:'الميزان',en:'Libra',from:923,to:1022,element:'الهواء',trait:'تحبين الانسجام والتناسق والأناقة',stone:'sapphire'},
-{name:'العقرب',en:'Scorpio',from:1023,to:1121,element:'الماء',trait:'عميقة وقوية وتحبين المعنى',stone:'garnet'},
-{name:'القوس',en:'Sagittarius',from:1122,to:1221,element:'النار',trait:'مغامرة ومتفائلة وتعشقين الحرية',stone:'amethyst'},
-{name:'الجدي',en:'Capricorn',from:1222,to:119,element:'الأرض',trait:'طموحة وثابتة وتقدّرين الجودة',stone:'garnet'},
-{name:'الدلو',en:'Aquarius',from:120,to:218,element:'الهواء',trait:'مستقلة ومبتكرة ولكِ بصمتك الخاصة',stone:'amethyst'},
-{name:'الحوت',en:'Pisces',from:219,to:320,element:'الماء',trait:'خيالية ومرهفة وتميلين إلى الجمال الهادئ',stone:'amethyst'}];
 const gemstoneProfiles={
-amethyst:{name:'الأميثيست · الجمشت',en:'AMETHYST',icon:'💜',energy:'الصفاء والسكينة والعمق',meaning:'في الرموز المتوارثة للأحجار، يرتبط الأميثيست بالهدوء وصفاء الذهن والتأمل. لونه البنفسجي يمنحه حضورًا راقيًا يناسب من تحب التفاصيل الهادئة ذات الشخصية.',zodiac:'الدلو · الحوت · القوس',style:'يناسب الإطلالات الهادئة والفضة والدرجات الباردة والموف.',care:'يُنظف بلطف بماء فاتر وصابون خفيف، ويُبعد عن الحرارة العالية والتعرض الطويل للشمس.',productId:null},
-ruby:{name:'الياقوت الأحمر',en:'RUBY',icon:'❤️',energy:'الشغف والشجاعة والحيوية',meaning:'ارتبط الياقوت في ثقافات كثيرة بالقوة والشجاعة والحب والحضور اللافت. لونه الأحمر يمنح المجوهرات لمسة جريئة ودافئة.',zodiac:'الحمل · الأسد',style:'قطعة مثالية لإضافة لون قوي إلى إطلالة بسيطة أو مناسبة خاصة.',care:'يُنظف بماء فاتر وصابون لطيف وقطعة قماش ناعمة، مع تجنب الصدمات والمنظفات القوية.',productId:null},
-emerald:{name:'الزمرد',en:'EMERALD',icon:'💚',energy:'التوازن والتجدد والوفرة',meaning:'يرمز الزمرد في الموروث إلى التجدد والانسجام والنمو. درجاته الخضراء العميقة تمنحه طابعًا طبيعيًا وفخمًا.',zodiac:'الثور · الجوزاء',style:'يتناغم مع الذهبي والدرجات الترابية والملابس ذات الألوان المحايدة.',care:'يحتاج إلى عناية لطيفة؛ استخدمي ماءً فاترًا وصابونًا خفيفًا وفرشاة ناعمة، وتجنبي أجهزة التنظيف فوق الصوتية والحرارة.',productId:'e5d4a6ba-b508-4ce2-8706-7ee004ef5711'},
-moonstone:{name:'حجر القمر',en:'MOONSTONE',icon:'🌙',energy:'الحدس والرقة والبدايات الجديدة',meaning:'يرتبط حجر القمر رمزيًا بالحدس والهدوء والدورات والبدايات الجديدة، ويشتهر ببريقه الداخلي الناعم.',zodiac:'السرطان',style:'اختيار رقيق للإطلالات الناعمة والدرجات البيضاء والفضية والباستيل.',care:'حافظي عليه من الخدش والصدمات، ونظّفيه بقطعة قماش ناعمة وماء وصابون خفيف.',productId:null},
-sapphire:{name:'الياقوت الأزرق',en:'SAPPHIRE',icon:'💙',energy:'الحكمة والتركيز والوفاء',meaning:'ارتبط الياقوت الأزرق عبر التاريخ بالحكمة والصدق والولاء وصفاء الرؤية. لونه العميق يجمع بين الفخامة والهدوء.',zodiac:'العذراء · الميزان',style:'يتألق مع الفضي والأبيض والكحلي، ويناسب الإطلالات الكلاسيكية.',care:'يُنظف بماء فاتر وصابون لطيف، ويُحفظ منفصلًا عن القطع التي قد تخدشه.',productId:null},
-garnet:{name:'العقيق الأحمر · جارنت',en:'GARNET',icon:'❤️‍🔥',energy:'الثبات والعزيمة والدفء',meaning:'يرتبط الجارنت في رمزية الأحجار بالثبات والإصرار والدفء الداخلي، ويتميز بدرجات حمراء عميقة وغنية.',zodiac:'العقرب · الجدي',style:'يلائم الذهبي والألوان الداكنة ويضيف لمسة دافئة ومميزة.',care:'يُنظف بماء فاتر وصابون خفيف، مع تجنب الصدمات والمواد الكيميائية القاسية.',productId:null}};
-let quizIndex=0,quizAnswers=[],quizBirthDate='';
-function zodiacForDate(value){if(!value)return null;const d=new Date(value+'T12:00:00');if(Number.isNaN(d.getTime()))return null;const md=(d.getMonth()+1)*100+d.getDate();return zodiacSigns.find(z=>z.from<=z.to?(md>=z.from&&md<=z.to):(md>=z.from||md<=z.to))||null}
-function startQuiz(){quizIndex=0;quizAnswers=[];quizBirthDate='';renderQuiz();document.getElementById('quizOverlay').classList.add('open');document.body.style.overflow='hidden';setTimeout(()=>{const x=document.getElementById('quizBirthDate');if(x)x.focus()},120)}
-function closeQuiz(){closeOverlay('quizOverlay');document.body.style.overflow='';try{sessionStorage.setItem('elegant-quiz-seen','1')}catch(e){}}
+amethyst:{name:'الجمشت · الأميثيست',en:'AMETHYST',icon:'✧',essence:'رقي هادئ ولمسة غامضة',meaning:'البنفسجي هنا هو بطل الحكاية؛ يرتبط الأميثيست في الرموز المتوارثة بالتأمل والصفاء، ويمنح القطعة حضورًا ناعمًا لا يحتاج إلى مبالغة.',style:'يناسب التفاصيل الرقيقة والإطلالات الهادئة، كما يضيف لونًا مميزًا إلى القطع الكلاسيكية.',palette:'البنفسجي · الموف · درجات اللافندر',terms:['amethyst','أميثيست','الجمشت','جمشت'],colorTerms:['purple','violet','بنفسجي','موف','لافندر'],styleTerms:['ناعم','هادئ','كلاسيكي']},
+roseQuartz:{name:'الكوارتز الوردي',en:'ROSE QUARTZ',icon:'♡',essence:'نعومة دافئة وأنوثة بسيطة',meaning:'درجات الوردي تمنح المجوهرات إحساسًا لطيفًا وهادئًا. ويرتبط الكوارتز الوردي رمزيًا بالمودة واللطف والتعبير الرقيق.',style:'اختيار جميل للإطلالات اليومية الناعمة، ولمن تحب قطعة تلفت النظر بتفصيلة صغيرة لا بصوت مرتفع.',palette:'الوردي · البلاش · درجات الروز',terms:['rose quartz','كوارتز وردي','الكوارتز الوردي','كوارتز الوردي'],colorTerms:['pink','rose','blush','وردي','زهري','روز'],styleTerms:['ناعم','رقيق','يومي']},
+emerald:{name:'الزمرد',en:'EMERALD',icon:'❖',essence:'فخامة طبيعية وتوازن لوني',meaning:'الأخضر العميق يمنح القطعة شخصية واضحة. ويرمز الزمرد في الموروث إلى التجدد والانسجام والنمو، مع حضور غني وأنيق.',style:'يتناغم مع الذهبي والدرجات الترابية والألوان المحايدة، ويناسب من تحب اللون الواضح بتصميم راقٍ.',palette:'الأخضر العميق · الأخضر النباتي',terms:['emerald','زمرد','الزمرد'],colorTerms:['green','اخضر','أخضر','زمردي'],styleTerms:['طبيعي','متوازن','كلاسيكي']},
+malachite:{name:'المالاكيت',en:'MALACHITE',icon:'❖',essence:'طابع عضوي وتفاصيل لافتة',meaning:'تمنح درجات المالاكيت الخضراء وتعرجاته الطبيعية كل قطعة طابعًا فريدًا. وهو اختيار يرتبط بصريًا بالطبيعة والحركة والتجدد.',style:'يلائم التصاميم ذات الملمس الواضح والقطع التي تكون هي نقطة التركيز في الإطلالة.',palette:'الأخضر الزمردي · الأخضر المخطط',terms:['malachite','مالاكيت','المالاكيت'],colorTerms:['green','اخضر','أخضر','زمردي'],styleTerms:['طبيعي','عضوي','لافت']},
+turquoise:{name:'الفيروز',en:'TURQUOISE',icon:'◇',essence:'انتعاش ولون يلفت من أول نظرة',meaning:'يمزج الفيروز بين الأزرق والأخضر فيمنح المجوهرات إحساسًا منعشًا وحيويًا. ارتبط في ثقافات متعددة بالحماية والتفاؤل كرموز تراثية.',style:'يبدو رائعًا مع الأبيض والدرجات الرملية والذهبي، ويضيف لمسة لونية مميزة للإطلالات البسيطة.',palette:'الفيروزي · التركواز · الأزرق المخضر',terms:['turquoise','فيروز','الفيروز'],colorTerms:['turquoise','teal','فيروزي','تركواز','ازرق مخضر'],styleTerms:['منعش','طبيعي','جريء']},
+lapis:{name:'اللازورد',en:'LAPIS LAZULI',icon:'◆',essence:'عمق لوني وشخصية فنية',meaning:'الأزرق المشبع يمنح اللازورد حضورًا غنيًا. ارتبط تاريخيًا بالفن والزخرفة والرمزية الملكية، لذلك يبدو اختيارًا محبًا للتفاصيل ذات الشخصية.',style:'يناسب الذهبي والدرجات الداكنة والقطع ذات التصميم الهندسي أو الحضور الواضح.',palette:'الأزرق الملكي · الكحلي · لمسات ذهبية',terms:['lapis lazuli','lapis','لازورد','اللازورد'],colorTerms:['blue','navy','ازرق','أزرق','كحلي','ملكي'],styleTerms:['جريء','فني','كلاسيكي']},
+sapphire:{name:'الياقوت الأزرق',en:'SAPPHIRE',icon:'◇',essence:'أناقة كلاسيكية وصفاء بصري',meaning:'الأزرق العميق يرتبط في الموروث بالحكمة والوفاء والوضوح. وهو لون هادئ لكنه غني، يجمع بين الرصانة والفخامة.',style:'يتألق مع الفضي والأبيض والكحلي، ويناسب الإطلالات الكلاسيكية والتفاصيل المصقولة.',palette:'الأزرق الداكن · الكحلي · الفضي',terms:['sapphire','الياقوت الازرق','ياقوت ازرق','الياقوت الأزرق'],colorTerms:['blue','navy','ازرق','أزرق','كحلي'],styleTerms:['كلاسيكي','راقي','هادئ']},
+coral:{name:'المرجان',en:'CORAL',icon:'✿',essence:'حيوية ودفء وحضور مرح',meaning:'ألوان المرجان الدافئة تضيف طاقة بصرية مفعمة بالحياة. ويرتبط في الموروث بالحيوية والبهجة والارتباط بعناصر الطبيعة.',style:'مناسب لمن تحب الألوان الدافئة والقطع المميزة التي تضيف لمسة واضحة إلى الإطلالة.',palette:'الأحمر المرجاني · الوردي الدافئ · البرتقالي',terms:['coral','مرجان','المرجان'],colorTerms:['coral','red','احمر','أحمر','برتقالي','وردي دافئ'],styleTerms:['جريء','حيوي','لافت']},
+garnet:{name:'الجارنت',en:'GARNET',icon:'✦',essence:'عمق ودفء وقوة هادئة',meaning:'الأحمر الداكن يمنح الجارنت مظهرًا غنيًا وعميقًا. ويرمز تقليديًا إلى العزيمة والوفاء والثبات.',style:'يتناغم مع الذهبي والأسود والدرجات الداكنة، ويمنح الإطلالة لمسة دافئة وفاخرة.',palette:'الأحمر العميق · العنابي · النبيتي',terms:['garnet','جارنت','الجارنت'],colorTerms:['burgundy','dark red','red','نبيتي','عنابي','احمر داكن'],styleTerms:['جريء','راقي','دافئ']},
+tigerEye:{name:'عين النمر',en:'TIGER’S EYE',icon:'◈',essence:'دفء ترابي ولمعان طبيعي',meaning:'درجات العسل والبني ولمعانها المتغير تمنح عين النمر طابعًا مميزًا. ويرتبط رمزيًا بالشجاعة والثبات والحضور المتزن.',style:'يليق بالذهبي والبني والبيج والملابس المحايدة، ويحب التفاصيل المستوحاة من الطبيعة.',palette:'العسلي · البني · الذهبي الترابي',terms:['tiger eye','tiger’s eye','عين النمر','عين النمر'],colorTerms:['honey','brown','golden brown','عسلي','بني','ذهبي ترابي'],styleTerms:['طبيعي','ترابي','دافئ']},
+pearl:{name:'اللؤلؤ والصدف',en:'PEARL & SHELL',icon:'◌',essence:'نعومة مضيئة وأناقة لا تتقيد بوقت',meaning:'اللمعة اللؤلؤية والدرجات العاجية تمنح القطع إحساسًا ناعمًا ومتوازنًا. وترتبط رمزيًا بالنقاء والرقي والبساطة.',style:'خيار كلاسيكي للإطلالات اليومية والمناسبات، ويتناغم مع الأبيض والفضي والذهبي.',palette:'الأبيض اللؤلؤي · العاجي · الشامبانيا',terms:['pearl','لؤلؤ','اللؤلؤ','صدف','الصدف'],colorTerms:['white','ivory','pearl','ابيض','أبيض','عاجي','شامبانيا'],styleTerms:['ناعم','كلاسيكي','راقي']},
+hematite:{name:'الهيماتيت',en:'HEMATITE',icon:'⬡',essence:'طابع عصري ولمعان معدني',meaning:'اللمعة المعدنية والدرجات الداكنة تضيف للمجوهرات شخصية عصرية وحادة. ويرتبط الهيماتيت رمزيًا بالثبات والتركيز.',style:'يناسب الإطلالات المينيمال والقطع الهندسية، ويظهر بقوة مع الأسود والفضي والدرجات الباردة.',palette:'الأسود · الرمادي المعدني · الفضي الداكن',terms:['hematite','هيماتيت','الهيماتيت'],colorTerms:['metallic','black','grey','gray','اسود','أسود','رمادي','معدني'],styleTerms:['جريء','عصري','هندسي']},
+labradorite:{name:'اللابرادوريت',en:'LABRADORITE',icon:'✧',essence:'بريق متغير وغموض أنيق',meaning:'تشتهر أحجار اللابرادوريت بانعكاسات لونية متغيرة تمنحها مظهرًا فنيًا. ويرتبط بها رمزيًا الإلهام والخيال والتجدد.',style:'يلائم من تحب التفاصيل غير التقليدية والدرجات الرمادية والزرقاء واللمسات اللامعة.',palette:'الرمادي · الأزرق المتلألئ · الأخضر اللامع',terms:['labradorite','لابرادوريت','اللابرادوريت'],colorTerms:['grey','gray','blue grey','رمادي','ازرق رمادي','أزرق رمادي'],styleTerms:['فني','غير تقليدي','طبيعي']},
+agate:{name:'العقيق الطبيعي',en:'NATURAL AGATE',icon:'◉',essence:'تكوينات طبيعية وتنوع في الألوان',meaning:'تنوع العقيق في درجاته وتكويناته يجعل كل قطعة مختلفة بصريًا. ويرتبط في الموروث بالتوازن والثبات والارتباط بالطبيعة.',style:'اختيار مناسب لمن تفضل الخامات الطبيعية والتفاصيل العضوية والدرجات الترابية أو متعددة الألوان.',palette:'الدرجات الترابية · العسلي · الأحمر · الرمادي',terms:['agate','عقيق','العقيق'],colorTerms:['earthy','brown','red','grey','gray','ترابي','بني','احمر','رمادي'],styleTerms:['طبيعي','عضوي','متعدد']},
+moonstone:{name:'حجر القمر',en:'MOONSTONE',icon:'☾',essence:'بريق هادئ ولمسة حالمة',meaning:'بريقه الداخلي الناعم ودرجاته اللؤلؤية يجعلان حضوره رقيقًا. ويرتبط رمزيًا بالحدس والبدايات الجديدة والهدوء.',style:'يناسب الإطلالات الناعمة والدرجات البيضاء والفضية والباستيل.',palette:'الأبيض اللؤلؤي · الفضي · درجات الباستيل',terms:['moonstone','حجر القمر'],colorTerms:['white','silver','pearl','ابيض','أبيض','فضي','باستيل'],styleTerms:['ناعم','حالِم','هادئ']}
+};
+
+const GEM_QUESTIONS=[
+ {title:'أي إحساس تحبين أن تتركه مجوهراتك؟',hint:'اختاري الطابع الذي يشبه حضورك اليومي.',choices:[
+  {label:'ناعمة وهادئة',detail:'تفاصيل رقيقة وألوان هادئة',icon:'♡',scores:{roseQuartz:3,moonstone:2,pearl:2,amethyst:1}},
+  {label:'جريئة وواضحة',detail:'قطعة لها حضور وتلفت الانتباه',icon:'✦',scores:{coral:3,garnet:3,hematite:2,lapis:1}},
+  {label:'طبيعية وعضوية',detail:'ألوان الأرض وتكوينات الطبيعة',icon:'❖',scores:{malachite:3,tigerEye:3,agate:2,labradorite:2,turquoise:1}},
+  {label:'كلاسيكية ومتزنة',detail:'أناقة هادئة وتفاصيل تعيش طويلًا',icon:'◇',scores:{sapphire:3,pearl:3,lapis:2,amethyst:1}}
+ ]},
+ {title:'أي لوحة ألوان تجذبك من أول نظرة؟',hint:'اللون هنا له وزن أساسي في ترشيح الحجر.',choices:[
+  {label:'البنفسجي والموف',detail:'لافندر ودرجات بنفسجية عميقة',icon:'✧',winner:'amethyst',scores:{amethyst:5}},
+  {label:'الوردي والروز',detail:'وردي ناعم ودرجات البلاش',icon:'♡',winner:'roseQuartz',scores:{roseQuartz:5}},
+  {label:'الأخضر الطبيعي',detail:'أخضر نباتي أو زمردي',icon:'❖',winner:'emerald',scores:{emerald:4,malachite:3}},
+  {label:'الفيروزي والتركواز',detail:'أزرق مخضر منعش',icon:'◇',winner:'turquoise',scores:{turquoise:5}},
+  {label:'الأزرق والكحلي',detail:'أزرق ملكي أو درجات بحرية',icon:'◆',winner:'lapis',scores:{lapis:4,sapphire:2,labradorite:1}},
+  {label:'الأحمر والعنابي',detail:'درجات دافئة وعميقة',icon:'✦',winner:'coral',scores:{coral:3,garnet:3,agate:1}},
+  {label:'العسلي والبني',detail:'ذهبي ترابي وألوان دافئة',icon:'◈',winner:'tigerEye',scores:{tigerEye:5,agate:2}},
+  {label:'الأبيض واللؤلؤي',detail:'عاجي وأبيض بلمعة ناعمة',icon:'◌',winner:'pearl',scores:{pearl:5,moonstone:2}},
+  {label:'الأسود والرمادي المعدني',detail:'درجات داكنة ولمعان عصري',icon:'⬡',winner:'hematite',scores:{hematite:5,labradorite:2}}
+ ]},
+ {title:'أي نوع من التفاصيل يلفت انتباهك؟',hint:'فكري في شكل القطعة وإحساسها قبل اختيار اللون.',choices:[
+  {label:'لمسة رقيقة وبسيطة',detail:'حجم هادئ ولمعان ناعم',icon:'♡',scores:{roseQuartz:2,moonstone:2,pearl:2,amethyst:1}},
+  {label:'قطعة مميزة وواضحة',detail:'تفصيلة أساسية تكمل الإطلالة',icon:'✦',scores:{coral:2,garnet:2,lapis:2,hematite:2}},
+  {label:'ملمس طبيعي وتكوين فريد',detail:'أشكال عضوية وألوان غير متطابقة',icon:'❖',scores:{agate:3,labradorite:3,malachite:2,tigerEye:2}},
+  {label:'بريق ولمسة مصقولة',detail:'انعكاس لوني وأناقة مرتبة',icon:'◇',scores:{sapphire:2,pearl:2,emerald:2,turquoise:1}}
+ ]},
+ {title:'ما نوع المجوهرات الأقرب لاستخدامك؟',hint:'سنستخدم اختيارك لترتيب القطع المتاحة في النتيجة.',choices:[
+  {label:'القلادات',detail:'قطعة تكمّل منطقة الرقبة والإطلالة',icon:'♢',category:'necklace'},
+  {label:'الأساور',detail:'تفصيلة ترافقك طوال اليوم',icon:'◌',category:'bracelet'},
+  {label:'الخواتم',detail:'لمسة صغيرة بحضور واضح',icon:'◇',category:'ring'},
+  {label:'أحب اكتشاف كل الأنواع',detail:'دعيني أرى أفضل ما يناسب ذوقي',icon:'✧',category:'all'}
+ ]}
+];
+
+let quizIndex=0,quizAnswers=[];
+function quizNormalize(value){
+ return String(value||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[’']/g,' ').replace(/\s+/g,' ').trim();
+}
+function quizEscape(value){
+ return String(value==null?'':value).replace(/[&<>"']/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]});
+}
+function startQuiz(){
+ quizIndex=0;quizAnswers=[];renderQuiz();
+ document.getElementById('quizOverlay').classList.add('open');
+ document.body.style.overflow='hidden';
+}
+function closeQuiz(){
+ closeOverlay('quizOverlay');document.body.style.overflow='';
+ try{sessionStorage.setItem('elegant-quiz-seen','1')}catch(e){}
+}
 function renderQuiz(){
- const box=document.getElementById('quizContent'),step=quizIndex+1;
- const progress='<div class="quiz-progress"><span>رحلتك لاكتشاف حجرك</span><b>'+step+' / 4</b><i><em style="width:'+(step*25)+'%"></em></i></div>';
- if(quizIndex===0){box.innerHTML='<div class="quizstep">'+progress+'<span class="eyebrow">A GEM THAT FEELS LIKE YOU</span><h2 id="quizDialogTitle">اكتشفي الحجر الأقرب إلى روحك</h2><p class="quiz-intro">رحلة قصيرة تجمع بين برجك وذوقك لتقترح عليكِ حجرًا يحمل معنى يليق بكِ.</p><label class="quiz-label" for="quizBirthDate">تاريخ ميلادك</label><input class="quiz-date" id="quizBirthDate" type="date" max="'+new Date().toISOString().slice(0,10)+'" value="'+quizBirthDate+'" required><p class="quiz-hint">هنستخدم التاريخ لمعرفة برجك فقط، من غير حفظ تاريخ ميلادك.</p><button class="fullbtn quiz-next" onclick="nextQuiz()">التالي · اختاري ذوقك</button><button class="quiz-skip" onclick="closeQuiz()">تخطي التجربة وتصفح الموقع</button></div>';return}
- const qs=[{q:'أي طابع يشبه إطلالتك أكثر؟',hint:'اختاري الإحساس الأقرب لذوقك.',a:['هادئة وناعمة','جريئة ولافتة','طبيعية ومتوازنة','كلاسيكية وراقية']},{q:'ما المعنى الذي تحبين أن تعبّر عنه قطعتك؟',hint:'كل اختيار له رمزه الخاص.',a:['السكينة والصفاء','الشغف والثقة','التجدد والانسجام','الحكمة والتركيز']},{q:'أي لون يجذبك من أول نظرة؟',hint:'اتبعي اللون الذي يلفت قلبك.',a:['البنفسجي','الأحمر','الأخضر','الأزرق والفضي']}];
- const x=qs[quizIndex-1];
- box.innerHTML='<div class="quizstep">'+progress+'<span class="eyebrow">YOUR PERSONAL STYLE</span><h2 id="quizDialogTitle">'+x.q+'</h2><p class="quiz-intro">'+x.hint+'</p><div class="quizchoices">'+x.a.map((v,i)=>'<button class="quizchoice '+(quizAnswers[quizIndex-1]===i?'selected':'')+'" onclick="chooseQuiz('+i+')"><span class="choice-dot">'+['✧','♡','❖','◇'][i]+'</span>'+v+'</button>').join('')+'</div><button class="fullbtn quiz-next" '+(quizAnswers[quizIndex-1]===undefined?'disabled':'')+' onclick="nextQuiz()">'+(quizIndex===3?'اكتشفي حجرك ✨':'التالي')+'</button><button class="quiz-back" onclick="quizIndex--;renderQuiz()">رجوع</button><button class="quiz-skip" onclick="closeQuiz()">تخطي التجربة</button></div>';
+ const box=document.getElementById('quizContent'),question=GEM_QUESTIONS[quizIndex],step=quizIndex+1;
+ if(!question)return;
+ const progress='<div class="quiz-progress"><div class="quiz-progress-top"><span>رحلتك لاكتشاف حجرك</span><b>السؤال '+step+' من '+GEM_QUESTIONS.length+'</b></div><i><em style="width:'+(step/GEM_QUESTIONS.length*100)+'%"></em></i></div>';
+ box.innerHTML='<div class="quizstep quiz-question-step">'+progress+
+  '<span class="eyebrow">YOUR TASTE, YOUR GEMSTONE</span>'+
+  '<div class="quiz-question-number">0'+step+' <span> / 04</span></div>'+
+  '<h2 id="quizDialogTitle">'+question.title+'</h2><p class="quiz-intro">'+question.hint+'</p>'+
+  '<div class="quizchoices">'+question.choices.map(function(choice,i){return '<button type="button" class="quizchoice '+(quizAnswers[quizIndex]===i?'selected':'')+'" aria-pressed="'+(quizAnswers[quizIndex]===i)+'" onclick="chooseQuiz('+i+')"><span class="choice-symbol">'+choice.icon+'</span><span class="choice-copy"><b>'+choice.label+'</b><small>'+choice.detail+'</small></span><span class="choice-check">✓</span></button>'}).join('')+'</div>'+
+  '<div class="quiz-nav-row">'+(quizIndex>0?'<button class="quiz-back" type="button" onclick="previousQuiz()">← رجوع</button>':'<span class="quiz-privacy">إجاباتك لا تُحفظ ولا تُرسل</span>')+
+  '<button class="fullbtn quiz-next" type="button" '+(quizAnswers[quizIndex]===undefined?'disabled':'')+' onclick="nextQuiz()">'+(quizIndex===GEM_QUESTIONS.length-1?'اعرفي حجرك الأقرب ✨':'التالي')+'</button></div>'+
+  '<button class="quiz-skip" type="button" onclick="closeQuiz()">الخروج من التجربة</button></div>';
 }
-function chooseQuiz(i){quizAnswers[quizIndex-1]=i;renderQuiz()}
-function nextQuiz(){if(quizIndex===0){const input=document.getElementById('quizBirthDate');if(!input||!input.value){toast('اختاري تاريخ ميلادك أولًا');return}if(input.value>new Date().toISOString().slice(0,10)){toast('تاريخ الميلاد لازم يكون في الماضي');return}quizBirthDate=input.value;if(!zodiacForDate(quizBirthDate)){toast('راجعي تاريخ الميلاد');return}quizIndex=1;renderQuiz();return}if(quizAnswers[quizIndex-1]===undefined)return;if(quizIndex<3){quizIndex++;renderQuiz();return}showGemResult()}
-function addRecommendedProduct(id){addToCart(id);closeQuiz();document.getElementById('shop').scrollIntoView({behavior:'smooth'})}
+function chooseQuiz(i){
+ quizAnswers[quizIndex]=i;renderQuiz();
+}
+function previousQuiz(){
+ if(quizIndex>0){quizIndex--;renderQuiz()}
+}
+function nextQuiz(){
+ if(quizAnswers[quizIndex]===undefined)return;
+ if(quizIndex<GEM_QUESTIONS.length-1){quizIndex++;renderQuiz();return}
+ showGemResult();
+}
+function getGemstoneRanking(){
+ const scores={};Object.keys(gemstoneProfiles).forEach(function(key){scores[key]=0});
+ quizAnswers.forEach(function(answer,index){
+  const choice=GEM_QUESTIONS[index].choices[answer];if(!choice||!choice.scores)return;
+  Object.keys(choice.scores).forEach(function(key){scores[key]=(scores[key]||0)+choice.scores[key]});
+  if(choice.winner)scores[choice.winner]=(scores[choice.winner]||0)+1;
+ });
+ const colorChoice=GEM_QUESTIONS[1].choices[quizAnswers[1]];
+ const preferred=colorChoice&&colorChoice.winner;
+ return Object.keys(scores).map(function(key){return {key:key,score:scores[key]}}).sort(function(a,b){
+  return b.score-a.score||(a.key===preferred?-1:b.key===preferred?1:0);
+ });
+}
+function getGemProductMatches(profile,category){
+ const ranked=products.map(function(product){
+  const searchable=quizNormalize([product.name,product.nameEn,product.stone,product.desc].join(' '));
+  const exact=(profile.terms||[]).filter(function(term){return searchable.includes(quizNormalize(term))});
+  const color=(profile.colorTerms||[]).filter(function(term){return searchable.includes(quizNormalize(term))});
+  const style=(profile.styleTerms||[]).filter(function(term){return searchable.includes(quizNormalize(term))});
+  const categoryMatch=category&&category!=='all'&&product.category===category;
+  return {product:product,exact:exact.length,color:color.length,style:style.length,score:exact.length*20+color.length*3+style.length+(categoryMatch?6:0)-(category&&category!=='all'&&!categoryMatch?2:0)};
+ }).filter(function(item){return item.exact||item.color||item.style});
+ const hasExact=ranked.some(function(item){return item.exact>0});
+ let candidates=hasExact?ranked.filter(function(item){return item.exact>0}):ranked.filter(function(item){return item.color||item.style});
+ if(category&&category!=='all'&&candidates.some(function(item){return item.product.category===category})){
+  candidates=candidates.filter(function(item){return item.product.category===category});
+ }
+ candidates.sort(function(a,b){return b.score-a.score});
+ return {items:candidates.slice(0,3).map(function(item){return item.product}),exact:hasExact};
+}
+function renderQuizProducts(matches){
+ if(!matches.items.length)return '<div class="quiz-products-empty"><span>✧</span><b>الحجر الأقرب لذوقك اتحدد — لكن لا توجد قطعة متاحة مطابقة له حاليًا.</b><p>تصفحي المجموعة كاملة، فقد تجدين تصميمًا آخر يعبّر عن نفس الألوان والأسلوب.</p><button type="button" onclick="closeQuiz();document.getElementById(\'shop\').scrollIntoView({behavior:\'smooth\'})">استكشفي المجموعة</button></div>';
+ const label=matches.exact?'قطع من المجموعة تحمل الحجر أو اسمه':'قطع قريبة من لوحة ألوانك وأسلوبك';
+ return '<div class="quiz-products-head"><div><span>CURATED FOR YOUR TASTE</span><h3>قطع من ELEGANT قد تناسبك</h3></div><small>'+label+'</small></div><div class="quiz-products-grid">'+matches.items.map(function(p){
+  const image=p.images&&p.images.length?p.images[0]:'';
+  const price=p.price!=null&&Number(p.price)>0?money(p.price):'السعر يُحدد بعد التواصل';
+  return '<article class="quiz-product-card">'+(image?'<img loading="lazy" src="'+quizEscape(image)+'" alt="'+quizEscape(p.name)+'">':'<div class="quiz-product-placeholder">✧</div>')+
+   '<div class="quiz-product-info"><span>'+quizEscape(p.stone||'ELEGANT · SELECTED PIECE')+'</span><h4>'+quizEscape(p.name)+'</h4><b>'+quizEscape(price)+'</b>'+
+   '<div class="quiz-product-actions"><button type="button" data-quiz-product="details" data-product-id="'+quizEscape(p.id)+'">تفاصيل القطعة</button><button type="button" data-quiz-product="cart" data-product-id="'+quizEscape(p.id)+'" aria-label="أضيفي '+quizEscape(p.name)+' إلى الحقيبة">＋</button></div></div></article>';
+ }).join('')+'</div>';
+}
 function showGemResult(){
- const sign=zodiacForDate(quizBirthDate),styleNames=['الهدوء والرقة','الجرأة والحضور','الطبيعة والانسجام','الكلاسيكية الراقية'],desireNames=['السكينة والصفاء','الشغف والثقة','التجدد والانسجام','الحكمة والتركيز'],colorNames=['البنفسجي','الأحمر','الأخضر','الأزرق والفضي'];
- const preferenceKeys=['amethyst','ruby','emerald','sapphire'];
- const votes=[sign.stone,preferenceKeys[quizAnswers[0]],preferenceKeys[quizAnswers[1]],preferenceKeys[quizAnswers[2]]];
- const tally={};votes.forEach(k=>tally[k]=(tally[k]||0)+1);
- const stoneKey=Object.keys(tally).sort((a,b)=>tally[b]-tally[a]||(a===sign.stone?-1:b===sign.stone?1:0))[0];
- const profile=gemstoneProfiles[stoneKey];
- const product=profile.productId?products.find(p=>p.id===profile.productId):null;
- const productCTA=product?'<p class="quiz-product-label">قطعة من مجموعتنا قد تعجبك</p><div class="quiz-product"><b>'+product.name+'</b><span>'+money(product.price)+'</span></div><button class="fullbtn quiz-add" onclick="addRecommendedProduct('+product.id+')">أضيفيها إلى حقيبتك</button>':'<p class="quiz-product-label">الحجر ده ممكن يكون بداية لاختيار قطعة مميزة من مجموعتنا. تصفحي التشكيلة وشوفي الأقرب لذوقك.</p>';
- document.getElementById('quizContent').innerHTML='<div class="quizstep quiz-result"><div class="quiz-progress"><span>نتيجتك من ELEGANT</span><b>اكتملت الرحلة</b><i><em style="width:100%"></em></i></div><span class="eyebrow">YOUR SIGNATURE GEMSTONE</span><div class="result-orbit">'+profile.icon+'</div><p class="result-kicker">برجك هو '+sign.name+' · '+sign.en+'</p><h2 id="quizDialogTitle">حجرك الأقرب إليكِ: '+profile.name+'</h2><p class="quiz-intro">'+sign.trait+'، والعنصر المرتبط ببرجك هو <b>'+sign.element+'</b>.</p><div class="result-detail"><div><b>طاقته الرمزية</b><span>'+profile.energy+'</span></div><div><b>معناه وحكايته</b><span>'+profile.meaning+'</span></div><div><b>الأبراج المرتبطة به</b><span>'+profile.zodiac+'</span></div><div><b>ستايل يناسبه</b><span>'+profile.style+'</span></div><div><b>العناية بالحجر</b><span>'+profile.care+'</span></div></div><div class="result-match"><span>اختياراتك في التجربة</span><b>'+styleNames[quizAnswers[0]]+' · '+desireNames[quizAnswers[1]]+' · '+colorNames[quizAnswers[2]]+'</b></div>'+productCTA+'<p class="quiz-disclaimer">هذه قراءة ترفيهية مستوحاة من رموز الأبراج وموروثات الأحجار، وليست تقييمًا علميًا للشخصية أو للطاقة ولا تقدم أي وعود صحية أو علاجية.</p><button class="fullbtn" onclick="closeQuiz();document.getElementById(\'shop\').scrollIntoView({behavior:\'smooth\'})">اكتشفي قطع Elegant</button><button class="quiz-back" onclick="startQuiz()">إعادة التجربة</button><button class="quiz-skip" onclick="closeQuiz()">متابعة تصفح الموقع</button></div>';
+ const ranking=getGemstoneRanking(),winner=ranking[0],profile=gemstoneProfiles[winner.key];
+ const styleChoice=GEM_QUESTIONS[0].choices[quizAnswers[0]],colorChoice=GEM_QUESTIONS[1].choices[quizAnswers[1]],detailChoice=GEM_QUESTIONS[2].choices[quizAnswers[2]],categoryChoice=GEM_QUESTIONS[3].choices[quizAnswers[3]];
+ const category=categoryChoice.category||'all';
+ const matches=getGemProductMatches(profile,category);
+ const alternatives=ranking.slice(1,4).filter(function(item){return item.score>0}).map(function(item){return gemstoneProfiles[item.key].name});
+ document.getElementById('quizContent').innerHTML='<div class="quizstep quiz-result">'+
+  '<div class="quiz-progress"><div class="quiz-progress-top"><span>نتيجتك من ELEGANT</span><b>اكتملت الرحلة · 04 / 04</b></div><i><em style="width:100%"></em></i></div>'+
+  '<span class="eyebrow">YOUR SIGNATURE GEMSTONE</span>'+
+  '<div class="result-hero"><div class="result-orbit">'+profile.icon+'</div><div class="result-overline">THE GEM THAT MATCHES YOUR TASTE</div><h2 id="quizDialogTitle">حجرك الأقرب لذوقك هو <strong>'+profile.name+'</strong></h2><p>'+profile.essence+'</p><span class="result-gem-en">'+profile.en+'</span></div>'+
+  '<div class="result-detail"><div><b>حكاية الحجر</b><span>'+profile.meaning+'</span></div><div><b>ستايل يليق به</b><span>'+profile.style+'</span></div><div><b>لوحة ألوانه</b><span>'+profile.palette+'</span></div><div><b>التفاصيل التي اخترتيها</b><span>'+detailChoice.label+' · '+categoryChoice.label+'</span></div></div>'+
+  '<div class="result-match"><span>ليه رشحناه لكِ؟</span><b>جمعنا بين طابعك '+styleChoice.label+'، واللون '+colorChoice.label+'، ونوع التفاصيل التي تفضلينها. الترشيح مستوحى من ذوقك وليس اختبارًا علميًا للشخصية.</b></div>'+
+  (alternatives.length?'<div class="quiz-nearby-gems"><span>خيارات قريبة من ذوقك أيضًا</span><div>'+alternatives.join('　·　')+'</div></div>':'')+
+  renderQuizProducts(matches)+
+  '<p class="quiz-disclaimer">هذه تجربة أسلوبية ترفيهية تساعدك على اكتشاف الألوان والأحجار التي قد تفضلينها. المعاني المذكورة رمزية وثقافية وليست حقائق علمية أو وعودًا علاجية. ترشيحات المنتجات مبنية على بيانات القطع المتاحة في المتجر وقت التجربة.</p>'+
+  '<div class="quiz-result-actions"><button class="fullbtn" type="button" onclick="closeQuiz();document.getElementById(\'shop\').scrollIntoView({behavior:\'smooth\'})">شاهدي المجموعة كاملة</button><button class="quiz-back" type="button" onclick="startQuiz()">إعادة التجربة من البداية</button><button class="quiz-skip" type="button" onclick="closeQuiz()">إغلاق</button></div></div>';
 }
+document.getElementById('quizContent').addEventListener('click',function(event){
+ const button=event.target.closest('[data-quiz-product]');if(!button)return;
+ const id=button.dataset.productId,action=button.dataset.quizProduct;
+ if(action==='details'){
+  closeQuiz();setTimeout(function(){openProductDetails(id)},180);
+ }else if(action==='cart'){
+  addToCart(id);closeQuiz();setTimeout(function(){openCart()},180);
+ }
+});
 renderProducts();saveCart();saveFavorites();loadStoreProducts();
 
 /* Tap-to-explore image viewer + smooth section reveals */
