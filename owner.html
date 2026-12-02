@@ -86,7 +86,73 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.2;z-i
 .order-actions button{padding:9px 13px;border-radius:8px}
 .order-actions .confirm-order{background:#174e47;color:white;border:0}
 .order-actions .cancel-order{background:#fff;border:1px solid #e2c6c9;color:#9a3d4b}
-</style></head><body>
+</style>
+<style id="elegant-admin-responsive-polish-20261202">
+:root{scroll-behavior:smooth}
+.top{position:sticky;top:0;z-index:50;min-height:76px;padding:13px clamp(14px,4vw,56px);box-shadow:0 8px 24px rgba(8,47,50,.12);backdrop-filter:blur(14px)}
+.brand{font-size:29px;letter-spacing:4px}
+.wrap{max-width:1320px;margin:28px auto 54px}
+.toolbar{gap:14px;align-items:center;flex-wrap:wrap}
+.toolbar h1{font-size:27px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{border-radius:999px;min-height:40px;padding:8px 15px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0 22px}
+.stat{border:1px solid #dce9e4;box-shadow:0 8px 24px rgba(8,47,50,.05);border-radius:16px}
+.layout{gap:18px;align-items:start}
+.box{border:1px solid #dce9e4;border-radius:16px;box-shadow:0 10px 30px rgba(8,47,50,.055)}
+.field input,.field textarea,.field select,.list-tools input,.list-tools select{border-radius:10px;min-height:44px}
+.primary{min-height:46px;border-radius:10px}
+.products{gap:13px}
+.product{border-radius:14px;overflow:hidden}
+.dashboard-sync-bar{border-radius:12px}
+#ordersPanel{border-radius:16px}
+.order-card{border-radius:14px;padding:18px}
+@media(max-width:850px){
+ .wrap{margin:18px auto 40px}
+ .layout{grid-template-columns:minmax(0,1fr)}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .toolbar{align-items:flex-start}
+ .tabs{width:100%;display:flex;flex-wrap:nowrap;overflow-x:auto;padding:3px 1px 9px;scrollbar-width:thin}
+ .tab{flex:0 0 auto;white-space:nowrap}
+ .list-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .list-tools input{grid-column:1/-1;width:100%;min-width:0}
+}
+@media(max-width:520px){
+ .top{padding:12px 14px;min-height:65px}
+ .brand{font-size:23px;letter-spacing:3px}
+ .top small{font-size:10px}
+ .top button{padding:8px 11px;font-size:11px}
+ .wrap{padding:0 11px;margin:14px auto 32px}
+ .toolbar h1{font-size:21px}
+ .stats{gap:8px;margin:13px 0 16px}
+ .stat{padding:12px 10px;min-width:0}
+ .stat span{font-size:10px}
+ .stat b{font-size:22px}
+ .box{padding:13px;border-radius:13px}
+ .layout{gap:12px}
+ .tabs{gap:6px}
+ .tab{min-height:38px;padding:7px 11px;font-size:10px}
+ .dashboard-sync-bar{padding:10px;gap:8px;flex-wrap:wrap;font-size:10px}
+ .list-tools{grid-template-columns:1fr}
+ .list-tools input{grid-column:auto}
+ .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .product-info{padding:10px}
+ .product-info b{font-size:12px}
+ .product-info small{font-size:10px}
+ .actions{flex-wrap:wrap}
+ .actions button{min-height:36px}
+ #ordersPanel{padding:13px!important;margin-top:13px!important}
+ .order-card{padding:13px}
+ .order-head{align-items:flex-start}
+ .order-head b{font-size:13px}
+ .order-meta,.order-items,.order-customer{font-size:11px;overflow-wrap:anywhere}
+ .order-actions{display:grid;grid-template-columns:1fr}
+ .order-actions button{width:100%;min-height:42px}
+}
+@media(max-width:360px){.products{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+</style>
+
+</head><body>
 <header class="top"><div><div class="brand">ELEGANT</div><small>لوحة إدارة المنتجات</small></div><button id="logout" class="hidden">تسجيل الخروج</button></header>
 <main id="loginView" class="login"><h1>ELEGANT</h1><p>دخول المالك لإدارة المتجر</p><form id="loginForm">
 <label class="field">البريد الإلكتروني<input id="email" type="email" autocomplete="username" required placeholder="البريد المسجل في المتجر"></label>
