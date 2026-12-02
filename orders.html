@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="elegant-page-version" content="orders-dedicated-2026-12-02-v1">
+<title>طلبات العملاء | ELEGANT</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#123c3c;--deep:#082e32;--teal:#0d7772;--gold:#c5a66d;--paper:#f1f6f2;--line:#dce8e2;--muted:#6c837d}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(145deg,#f7f9f5,#eaf2ed 55%,#f7f3ea);color:var(--ink);font-family:Cairo,sans-serif}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px max(5%,calc((100% - 1280px)/2));background:linear-gradient(110deg,#08272b,#14584f);color:white;border-bottom:1px solid #c5a66d}
+.brand{font:700 27px 'Playfair Display';letter-spacing:5px;color:#dcc594}.top small{display:block;color:#c8d9d2;font-size:11px}
+button,.btn{font:700 13px Cairo;cursor:pointer;border-radius:9px;padding:10px 16px;border:1px solid #c5a66d;background:linear-gradient(130deg,#eadbb8,#c5a66d);color:#123c3c;text-decoration:none;display:inline-block}
+.wrap{width:min(1120px,92%);margin:28px auto 60px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+h1{margin:0;font-size:26px;font-weight:800}.muted{color:var(--muted);font-size:12px}
+.panel{background:rgba(255,255,255,.88);border:1px solid #fff;border-radius:16px;padding:18px;box-shadow:0 12px 32px #123c3c0d}
+.status{margin:0 0 16px;padding:12px 14px;border-radius:10px;background:#edf4ef;border:1px solid var(--line);font-size:12px;color:#49645d;min-height:46px}
+.status.error{background:#fff0ee;border-color:#f0c9c2;color:#9b473a}
+.stats{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.pill{border-radius:30px;background:#e8f1eb;color:#17675f;padding:6px 12px;font-size:12px;font-weight:800}
+#ordersList{display:grid;gap:14px}.order{border:1px solid #d8e6dd;border-right:4px solid var(--gold);border-radius:13px;background:linear-gradient(145deg,#fff,#f5faf6);padding:16px;min-width:0}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.head strong{font-size:15px}.badge{font-size:11px;padding:5px 11px;border-radius:20px;background:#fff0ce;color:#7a591f}.badge.confirmed{background:#ddf2e6;color:#176347}.badge.cancelled{background:#fbe5e8;color:#963d4a}
+.meta,.customer,.items{font-size:12px;line-height:2;margin-top:9px;color:#4d6760;overflow-wrap:anywhere}.items{padding:9px 12px;background:#edf5ef;border-radius:9px}.item{padding:4px 0;border-bottom:1px dashed #d6e5dc}.item:last-child{border-bottom:0}.item img{width:44px;height:44px;object-fit:cover;border-radius:7px;vertical-align:middle;margin-left:7px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.actions button{border:0}.actions .confirm{background:#16584e;color:white}.actions .cancel{background:#fff;border:1px solid #ecc9c8;color:#99434a}
+.empty{padding:30px;text-align:center;border:1px dashed #cbdcd2;border-radius:12px;color:var(--muted);background:#fbfdfb}
+.login{width:min(420px,100%);margin:8vh auto;padding:26px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 15px 40px #123c3c12}
+.login h2{text-align:center;margin:0 0 6px;color:var(--teal)}.field{display:block;font-size:12px;margin:13px 0;color:#49645d}.field input{display:block;width:100%;margin-top:6px;padding:12px;border:1px solid var(--line);border-radius:8px;font:14px Cairo}
+.login button{width:100%;margin-top:8px;background:var(--deep);color:white;border:0}.login-msg{min-height:22px;color:#a34c42;font-size:12px;margin-top:10px}
+@media(max-width:600px){.top{padding:14px 4%}.brand{font-size:22px}.wrap{width:94%;margin:18px auto}.panel{padding:12px}h1{font-size:21px}.order{padding:12px}}
+</style>
+</head>
+<body>
+<header class="top"><div><div class="brand">ELEGANT</div><small>إدارة طلبات العملاء</small></div><a class="btn" href="./owner.html?v=orders-return-20261202">العودة للوحة التحكم</a></header>
+<main id="loginView" class="login" hidden>
+ <h2>دخول المالك</h2><p class="muted" style="text-align:center">سجّل الدخول لعرض طلبات العملاء</p>
+ <form id="loginForm">
+  <label class="field">البريد الإلكتروني<input id="email" type="email" autocomplete="username" required></label>
+  <label class="field">كلمة المرور<input id="password" type="password" autocomplete="current-password" required></label>
+  <button id="loginButton">تسجيل الدخول</button><div id="loginMessage" class="login-msg" role="status"></div>
+ </form>
+</main>
+<main id="app" class="wrap" hidden>
+ <div class="toolbar"><div><h1>طلبات العملاء</h1><div class="muted">كل الطلبات وتفاصيل العملاء والقطع المطلوبة</div></div><div class="stats"><span id="ordersCount" class="pill">جارٍ التحميل...</span><button id="refreshButton" type="button">تحديث الطلبات</button></div></div>
+ <div id="status" class="status" role="status">جارٍ الاتصال بقاعدة البيانات...</div>
+ <section class="panel"><div id="ordersList"><div class="empty">جارٍ تحميل الطلبات...</div></div></section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./supabase-config.js"></script>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const client=window.supabase.createClient(window.ELEGANT_SUPABASE_URL,window.ELEGANT_SUPABASE_ANON_KEY);
+let currentUser=null,ordersChannel=null,pollTimer=null,loading=false,queued=false;
+const money=n=>new Intl.NumberFormat('ar-EG').format(Number(n)||0)+' ج.م';
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function statusText(s){return s==='confirmed'?'تم تأكيد البيع':s==='cancelled'?'ملغي':'بانتظار المراجعة'}
+function setStatus(msg,error){$('status').textContent=msg;$('status').classList.toggle('error',!!error)}
+async function isAdmin(user){
+ const {data,error}=await client.from('admin_users').select('user_id').eq('user_id',user.id).maybeSingle();
+ if(error)throw error;
+ return !!data;
+}
+function parseItems(value){
+ if(Array.isArray(value))return value;
+ if(typeof value==='string'){try{const x=JSON.parse(value);return Array.isArray(x)?x:[]}catch(e){return[]}}
+ if(value&&typeof value==='object')return Array.isArray(value.items)?value.items:[value];
+ return [];
+}
+function renderOrders(rows){
+ const safeRows=Array.isArray(rows)?rows:[];
+ $('ordersCount').textContent=safeRows.length+' طلب';
+ if(!safeRows.length){$('ordersList').innerHTML='<div class="empty">لا توجد طلبات مسجلة حاليًا.</div>';return}
+ $('ordersList').innerHTML=safeRows.map((raw,index)=>{
+  const o=raw&&typeof raw==='object'?raw:{};
+  const items=parseItems(o.items);
+  const itemHtml=items.map((rawItem,i)=>{
+   const x=rawItem&&typeof rawItem==='object'?rawItem:{name:String(rawItem??'منتج')};
+   const nested=x.product&&typeof x.product==='object'?x.product:{};
+   const name=x.name||x.name_ar||x.product_name||nested.name||nested.name_ar||'منتج';
+   const qty=Math.max(1,Number(x.quantity)||1),price=Number(x.price??nested.price);
+   const img=x.image_url||nested.image_url||'';
+   return '<div class="item">'+(img?'<img loading="lazy" src="'+esc(img)+'" alt="">':'')+esc(name)+' × '+qty+' — '+(price>0?money(price*qty):'السعر عند التواصل')+'</div>';
+  }).join('')||'<div>تفاصيل القطع غير متاحة في البيانات المحفوظة لهذا الطلب.</div>';
+  const when=o.created_at?new Date(o.created_at):null;
+  const date=when&&Number.isFinite(when.getTime())?when.toLocaleString('ar-EG'):'—';
+  const state=['pending','confirmed','cancelled'].includes(o.status)?o.status:'pending';
+  const actions=state==='pending'?'<div class="actions"><button class="confirm" data-action="confirm" data-id="'+esc(o.id)+'">تأكيد البيع ونقل القطع للمباعة</button><button class="cancel" data-action="cancel" data-id="'+esc(o.id)+'">إلغاء الطلب</button></div>':'';
+  return '<article class="order"><div class="head"><strong>طلب E-'+esc(String(o.id||('ORDER-'+(index+1))).slice(0,8).toUpperCase())+' · '+esc(o.customer_name||'عميل')+'</strong><span class="badge '+state+'">'+statusText(state)+'</span></div><div class="meta">'+esc(date)+' · الإجمالي: '+money(o.total)+'</div><div class="items">'+itemHtml+'</div><div class="customer"><b>بيانات العميل</b><br>الهاتف: '+esc(o.customer_phone||'—')+'<br>المنطقة: '+esc(o.customer_area||'—')+'<br>العنوان: '+esc(o.customer_address||'—')+(o.customer_notes?'<br>ملاحظات: '+esc(o.customer_notes):'')+'</div>'+actions+'</article>';
+ }).join('');
+}
+async function loadOrders(){
+ if(!currentUser)return;
+ if(loading){queued=true;return}
+ loading=true;setStatus('جارٍ جلب تفاصيل الطلبات من قاعدة البيانات...');
+ try{
+  const {data,error}=await client.rpc('admin_list_store_orders');
+  if(error)throw error;
+  const rows=Array.isArray(data)?data:[];
+  renderOrders(rows);
+  setStatus('تم تحميل وعرض '+rows.length+' طلب بنجاح · آخر تحديث '+new Date().toLocaleTimeString('ar-EG'));
+ }catch(err){
+  console.error('ELEGANT orders page load failed:',err);
+  $('ordersCount').textContent='تعذر التحميل';
+  $('ordersList').innerHTML='<div class="empty">فشل تحميل الطلبات من قاعدة البيانات.<br><br><b>'+esc(err.message||'خطأ غير معروف')+'</b><br><small>تحقق من اتصال الحساب وصلاحية المالك، ثم اضغط تحديث الطلبات.</small></div>';
+  setStatus('حصل خطأ أثناء جلب تفاصيل الطلبات: '+(err.message||'خطأ غير معروف'),true);
+ }finally{
+  loading=false;
+  if(queued){queued=false;void loadOrders()}
+ }
+}
+function startLive(){
+ if(!ordersChannel){
+  ordersChannel=client.channel('elegant-orders-dedicated')
+   .on('postgres_changes',{event:'*',schema:'public',table:'store_orders'},()=>void loadOrders())
+   .subscribe(state=>{if(state==='SUBSCRIBED')setStatus('الاتصال الفوري نشط — الطلبات تتحدث تلقائيًا')});
+ }
+ clearInterval(pollTimer);
+ pollTimer=setInterval(()=>{if(!document.hidden)void loadOrders()},20000);
+}
+async function activate(user){
+ currentUser=user;
+ $('loginView').hidden=true;$('app').hidden=false;
+ await loadOrders();startLive();
+}
+async function boot(){
+ try{
+  const {data,error}=await client.auth.getSession();if(error)throw error;
+  if(data.session){
+   try{if(await isAdmin(data.session.user)){await activate(data.session.user);return}}
+   catch(err){setStatus('تعذر التحقق من صلاحية المالك: '+err.message,true);$('loginView').hidden=false;return}
+   $('loginView').hidden=false;$('loginMessage').textContent='الحساب الحالي غير مسموح له بإدارة المتجر.';
+  }else $('loginView').hidden=false;
+ }catch(err){$('loginView').hidden=false;$('loginMessage').textContent=err.message||'تعذر التحقق من الجلسة.'}
+}
+$('loginForm').addEventListener('submit',async e=>{
+ e.preventDefault();$('loginButton').disabled=true;$('loginMessage').textContent='جارٍ التحقق من الحساب...';
+ try{
+  const {data,error}=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
+  if(error)throw error;
+  if(!await isAdmin(data.user)){await client.auth.signOut();throw new Error('الحساب ده مش مسموح له بإدارة المتجر.')}
+  $('loginMessage').textContent='';await activate(data.user);
+ }catch(err){$('loginMessage').textContent=err.message||'تعذر تسجيل الدخول.'}
+ finally{$('loginButton').disabled=false}
+});
+$('refreshButton').addEventListener('click',()=>void loadOrders());
+$('ordersList').addEventListener('click',async e=>{
+ const button=e.target.closest('button[data-action]');if(!button)return;
+ const action=button.dataset.action,id=button.dataset.id;
+ const promptText=action==='confirm'?'تأكيد البيع؟ سيتم نقل القطع الموجودة في هذا الطلب إلى قائمة المباعة.':'إلغاء هذا الطلب؟';
+ if(!confirm(promptText))return;
+ button.disabled=true;
+ try{
+  const {error}=await client.rpc(action==='confirm'?'confirm_store_order':'cancel_store_order',{p_order_id:id});
+  if(error)throw error;
+  await loadOrders();
+ }catch(err){alert('لم يتم تحديث حالة الطلب: '+(err.message||'خطأ غير معروف'));button.disabled=false}
+});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&currentUser)void loadOrders()});
+client.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'){currentUser=null;clearInterval(pollTimer);if(ordersChannel)client.removeChannel(ordersChannel);$('app').hidden=true;$('loginView').hidden=false}});
+void boot();
+})();
+</script>
+</body>
+</html>
