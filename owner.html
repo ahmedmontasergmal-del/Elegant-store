@@ -162,7 +162,7 @@ async function loadOrders(){
    setOrdersStatus('لا توجد جلسة إدارة نشطة');
    return;
   }
-  const {data,error}=await client.from('store_orders').select('id,customer_name,customer_phone,customer_area,customer_address,customer_notes,items,total,status,created_at').order('created_at',{ascending:false}).limit(100);
+  const {data,error}=await client.rpc('admin_list_store_orders');
   if(seq!==ordersLoadSequence)return;
   if(error)throw error;
   allOrders=data||[];
