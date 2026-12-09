@@ -1700,12 +1700,12 @@ function openCheckout(){if(!cart.length){toast('أضيفي قطعة للحقيب
 async function submitOrder(e){
  e.preventDefault();
  const form=e.target,submitButton=form.querySelector('button[type="submit"]'),f=new FormData(form);
- const phone=String(f.get('phone')||'').replace(/[\\s()-]/g,'');
+ const phone=String(f.get('phone')||'').replace(/[\s()-]/g,'');
  const country=String(f.get('country')||'مصر').trim();
  const paymentMethod=String(f.get('payment_method')||'cod');
  const isEgypt=country==='مصر'||country.toLowerCase()==='egypt';
- if(isEgypt&&!/^(?:(?:\\+?20)|0)?1[0125][0-9]{8}$/.test(phone)){toast('راجعي رقم الموبايل المصري واكتبيه بصيغة صحيحة');document.querySelector('[name="phone"]').focus();return}
- if(!isEgypt&&!/^\\+?[0-9]{7,18}$/.test(phone)){toast('اكتبي رقم الموبايل بكود الدولة بشكل صحيح');document.querySelector('[name="phone"]').focus();return}
+ if(isEgypt&&!/^(?:(?:\+?20)|0)?1[0125][0-9]{8}$/.test(phone)){toast('راجعي رقم الموبايل المصري واكتبيه بصيغة صحيحة');document.querySelector('[name="phone"]').focus();return}
+ if(!isEgypt&&!/^\+?[0-9]{7,18}$/.test(phone)){toast('اكتبي رقم الموبايل بكود الدولة بشكل صحيح');document.querySelector('[name="phone"]').focus();return}
  if(isEgypt&&paymentMethod!=='cod'){toast('الدفع الإلكتروني الدولي مخصص للطلبات خارج مصر حاليًا');return}
  if(!isEgypt&&paymentMethod!=='international_card'){toast('اختاري الدفع الإلكتروني للطلبات الدولية');return}
  if(!cart.length){toast('حقيبة التسوق فارغة');return}
